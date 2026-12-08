@@ -408,6 +408,8 @@ function rebuildHistoryFromStoredResults(){
  });
  const originalDate=state.date,originalMonth=state.month;
  groups.forEach(group=>{
+  // Preserve a previous detailed snapshot; only rebuild missing legacy entries.
+  if(state.workoutHistory[group])return;
   const [date,day,monthText]=group.split('|');
   if(state.assignments[date]!==day)return;
   state.date=date;state.month=Math.max(1,Math.min(4,Number(monthText)||1));
@@ -569,7 +571,7 @@ function renderProgress(){
  const unit=selectedMetric?.unit||'lần';
  const values=records.filter(item=>Number(item[metric])>0);
  if(!values.length){
-  summary.innerHTML='<p class="chart-footnote">Chưa có dữ liệu tiến bộ cho bài tập này. Sau buổi tập, nhập tổng số lần hoặc thời gian thực tế ở phần Buổi tập.</p>';
+  summary.innerHTML='<p class="chart-footnote">Chưa có kết quả thực tế cho bài tập này. Việc đổi Easy / Standard / Advanced hoặc mục tiêu chỉ thay đổi mức tập, không tự tạo dữ liệu tiến bộ. Hãy nhập số hiệp, tổng số lần hoặc thời gian thực tế trong phần Buổi tập; biểu đồ sẽ cập nhật tự động.</p>';
   chart.innerHTML='';
   return;
  }
