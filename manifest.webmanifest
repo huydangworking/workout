@@ -1,19 +1,15 @@
 {
   "name": "Kế hoạch tập luyện & Boxing",
   "short_name": "Tập luyện",
-  "description": "Lịch tập thể lực và boxing cá nhân trong 4 tháng",
+  "description": "Theo dõi lịch tập thể lực, boxing và tiến độ cá nhân trong 4 tháng.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#f6f7f5",
   "theme_color": "#f7f8f6",
   "lang": "vi",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "categories": ["health", "fitness"],
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
