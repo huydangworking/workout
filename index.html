@@ -69,7 +69,25 @@
 .exercise-tool-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
 .exercise-tools label{display:grid;gap:4px;color:var(--muted);font-size:10px;font-weight:750;min-width:0}
 .exercise-tools input,.exercise-tools select,.exercise-tools textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:8px;font-size:12px}
-.exercise-tools textarea{min-height:54px;resize:vertical}
+.exercise-tools textarea{min-height:76px;resize:vertical;font-size:16px;line-height:1.5}
+.note-edit-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.note-edit-row label{display:block}
+.note-expand-btn{flex:none;border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:9px;padding:7px 10px;font-size:11px;font-weight:750}
+.note-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(20,28,23,.54)}
+.note-modal.hidden{display:none}
+.note-modal-card{width:min(720px,100%);height:min(88dvh,760px);background:#fff;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px #0003}
+.note-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+.note-modal-head strong{font-size:15px}
+.note-modal-head button{border:0;background:#f1f3f0;border-radius:9px;padding:8px 11px;color:var(--ink);font-weight:750}
+.note-modal-hint{font-size:11px;color:var(--muted);padding:10px 16px 0}
+.note-modal-input{flex:1;min-height:0;margin:12px 16px 16px;padding:13px;border:1px solid var(--line);border-radius:12px;resize:none;font:16px/1.65 system-ui,sans-serif;color:var(--ink);background:#fff}
+@media(max-width:520px){
+ .note-modal{padding:0;align-items:stretch}
+ .note-modal-card{width:100%;height:100dvh;height:100%;max-height:100%;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+ .note-modal-head{padding:15px}
+ .note-modal-input{font-size:17px;margin:12px 13px 16px}
+ .note-expand-btn{padding:8px 11px}
+}
 .exercise-tools .performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .exercise-tools .tools-caption{font-size:10px;color:var(--muted);margin:0}
 .history-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
@@ -190,6 +208,13 @@
     <p class="chart-footnote">Biểu đồ được tạo từ kết quả thực tế bạn nhập trong từng buổi tập. Ứng dụng không tự suy đoán số lần hoặc thời gian.</p>
   </div>
 </section>
+<div id="noteEditorModal" class="note-modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteEditorTitle">
+  <div class="note-modal-card">
+    <div class="note-modal-head"><strong id="noteEditorTitle">Ghi chú bài tập</strong><button type="button" id="noteEditorClose">Xong</button></div>
+    <p class="note-modal-hint">Ghi chú được tự động lưu khi bạn nhập.</p>
+    <textarea id="noteEditorInput" class="note-modal-input" rows="12" placeholder="Nhập ghi chú chi tiết cho bài tập..."></textarea>
+  </div>
+</div>
 </main>
 </div>
 <nav class="bottom-nav" aria-label="Điều hướng nhanh"><button class="active" data-tab="dashboard"><span>⌂</span>Tổng quan</button><button data-tab="workout"><span>◷</span>Buổi tập</button><button data-tab="roadmap"><span>▤</span>Lộ trình</button><button data-tab="tracking"><span>↗</span>Theo dõi</button><button data-tab="guide"><span>ⓘ</span>Thông tin</button></nav>
@@ -211,10 +236,24 @@ const BACKUP_FALLBACK='trainingPlan_auto_backup_v1';
 const BACKUP_DB='workout-local-backups';
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function isRecord(value){return !!value&&typeof value==='object'&&!Array.isArray(value);}
+function normalizeExerciseSettings(rawSettings){
+ const result={};
+ if(!isRecord(rawSettings))return result;
+ Object.entries(rawSettings).forEach(([key,value])=>{
+  if(!isRecord(value))return;
+  const level=['easy','standard','advanced'].includes(value.level)?value.level:'standard';
+  const targets=isRecord(value.targets)?{...value.targets}:{};
+  // Migrate the previous single target into the level that was active when it was saved.
+  if(typeof value.target==='string'&&!Object.prototype.hasOwnProperty.call(targets,level))targets[level]=value.target;
+  result[key]={...value,level,targets};
+  delete result[key].target;
+ });
+ return result;
+}
 function normalizeState(raw){
  if(!isRecord(raw))throw new Error('Invalid workout data');
  const month=Number(raw.month);
- return {...raw,date:/^\d{4}-\d{2}-\d{2}$/.test(raw.date||'')?raw.date:todayISO(),assignments:isRecord(raw.assignments)?raw.assignments:{},completed:isRecord(raw.completed)?raw.completed:{},month:month>=1&&month<=4?month:1,cModes:isRecord(raw.cModes)?raw.cModes:{},exerciseNotes:isRecord(raw.exerciseNotes)?raw.exerciseNotes:{},exerciseSettings:isRecord(raw.exerciseSettings)?raw.exerciseSettings:{},exercisePerformance:isRecord(raw.exercisePerformance)?raw.exercisePerformance:{},workoutHistory:isRecord(raw.workoutHistory)?raw.workoutHistory:{}};
+ return {...raw,date:/^\d{4}-\d{2}-\d{2}$/.test(raw.date||'')?raw.date:todayISO(),assignments:isRecord(raw.assignments)?raw.assignments:{},completed:isRecord(raw.completed)?raw.completed:{},month:month>=1&&month<=4?month:1,cModes:isRecord(raw.cModes)?raw.cModes:{},exerciseNotes:isRecord(raw.exerciseNotes)?raw.exerciseNotes:{},exerciseSettings:normalizeExerciseSettings(raw.exerciseSettings),exercisePerformance:isRecord(raw.exercisePerformance)?raw.exercisePerformance:{},workoutHistory:isRecord(raw.workoutHistory)?raw.workoutHistory:{}};
 }
 let state={date:todayISO(),assignments:{},completed:{},month:1,cModes:{},exerciseNotes:{},exerciseSettings:{},exercisePerformance:{},workoutHistory:{}};
 let hasPrimaryState=false;
@@ -301,7 +340,27 @@ function save(){
 
 
 function settingsKey(exId){return exId+'|'+state.month;}
-function exerciseSetting(exId){return state.exerciseSettings[settingsKey(exId)]||{level:'standard',target:''};}
+function exerciseSetting(exId){
+ const raw=state.exerciseSettings[settingsKey(exId)]||{};
+ const level=['easy','standard','advanced'].includes(raw.level)?raw.level:'standard';
+ const targets=isRecord(raw.targets)?raw.targets:{};
+ return {...raw,level,targets,target:typeof targets[level]==='string'?targets[level]:''};
+}
+function setExerciseLevel(exId,level){
+ const current=exerciseSetting(exId);
+ state.exerciseSettings[settingsKey(exId)]={level,targets:{...current.targets}};
+ upsertWorkoutHistory();
+ save();
+ render();
+}
+function setExerciseTarget(exId,value){
+ const current=exerciseSetting(exId);
+ const targets={...current.targets,[current.level]:value};
+ state.exerciseSettings[settingsKey(exId)]={level:current.level,targets};
+ upsertWorkoutHistory();
+ save();
+ renderTracking();
+}
 function exerciseEntries(day){
  if(day==='R')return RECOVERY.map((item,index)=>({id:'r'+index,name:item.name,english:'Phục hồi',time:item.time}));
  return SESSIONS[day]?SESSIONS[day].exercises:[];
@@ -318,7 +377,10 @@ function upsertWorkoutHistory(){
   return {
    id:ex.id,name:ex.name,english:ex.english||'',
    originalTarget:day==='R'?ex.time:prescription(ex),
-   level:setting.level||'standard',customTarget:setting.target||'',
+   level:setting.level||'standard',
+   customTarget:setting.target||'',
+   targets:{...setting.targets},
+   note:state.exerciseNotes[ex.id]||'',
    completed:state.completed[key]===true,
    setsDone:Number(performance.setsDone)||0,
    totalReps:Number(performance.totalReps)||0,
@@ -326,11 +388,32 @@ function upsertWorkoutHistory(){
   };
  });
  const historyId=state.date+'|'+day+'|'+state.month;
+ const previous=state.workoutHistory[historyId]||{};
  state.workoutHistory[historyId]={
-  id:historyId,date:state.date,day:day,month:state.month,
-  updatedAt:Date.now(),completed:exercises.every(item=>item.completed),
+  ...previous,id:historyId,date:state.date,day:day,month:state.month,
+  createdAt:previous.createdAt||Date.now(),updatedAt:Date.now(),
+  completed:exercises.every(item=>item.completed),
   exercises:exercises
  };
+}
+function rebuildHistoryFromStoredResults(){
+ const groups=new Set();
+ [state.exercisePerformance,state.completed].forEach(collection=>{
+  Object.keys(collection||{}).forEach(key=>{
+   const parts=key.split('|');
+   if(parts.length>=4&&/^\d{4}-\d{2}-\d{2}$/.test(parts[0])&&['A','B','C','R'].includes(parts[1])){
+    groups.add(parts[0]+'|'+parts[1]+'|'+parts[2]);
+   }
+  });
+ });
+ const originalDate=state.date,originalMonth=state.month;
+ groups.forEach(group=>{
+  const [date,day,monthText]=group.split('|');
+  if(state.assignments[date]!==day)return;
+  state.date=date;state.month=Math.max(1,Math.min(4,Number(monthText)||1));
+  upsertWorkoutHistory();
+ });
+ state.date=originalDate;state.month=originalMonth;
 }
 function renderExerciseTools(ex){
  const setting=exerciseSetting(ex.id);
@@ -349,7 +432,8 @@ function renderExerciseTools(ex){
    '<label>Mục tiêu điều chỉnh<input type="text" data-target="'+esc(ex.id)+'" value="'+esc(target)+'" placeholder="VD: 2 hiệp × 6 lần"></label>'+
   '</div>'+
   '<p class="tools-caption">'+targetHint+' Giáo án gốc luôn được giữ nguyên ở phía trên.</p>'+
-  '<label>Ghi chú riêng<textarea data-note="'+esc(ex.id)+'" rows="2" placeholder="Ghi chú kỹ thuật hoặc lưu ý riêng cho bài tập...">'+esc(note)+'</textarea></label>'+
+  '<div class="note-edit-row"><label>Ghi chú riêng</label><button class="note-expand-btn" type="button" data-note-expand="'+esc(ex.id)+'">Mở rộng</button></div>'+
+  '<textarea data-note="'+esc(ex.id)+'" rows="2" placeholder="Ghi chú kỹ thuật hoặc lưu ý riêng cho bài tập...">'+esc(note)+'</textarea>'+
   '<div class="performance-grid">'+
    '<label>Hiệp hoàn thành<input type="number" min="0" max="99" step="1" inputmode="numeric" data-perf="setsDone" data-exercise="'+esc(ex.id)+'" value="'+(performance.setsDone??'')+'" placeholder="0"></label>'+
    '<label>Tổng số lần<input type="number" min="0" max="9999" step="1" inputmode="numeric" data-perf="totalReps" data-exercise="'+esc(ex.id)+'" value="'+(performance.totalReps??'')+'" placeholder="0"></label>'+
@@ -452,7 +536,7 @@ function renderHistory(){
    const level={easy:'Easy',standard:'Standard',advanced:'Advanced'}[item.level]||'Standard';
    return '<div class="history-exercise"><strong>'+esc(item.name)+'</strong><p>Giáo án gốc: '+esc(item.originalTarget||'—')+'</p>'+
     (item.customTarget?'<p>Mục tiêu điều chỉnh: '+esc(item.customTarget)+' · '+level+'</p>':'<p>Mức độ: '+level+'</p>')+
-    '<p>'+ (item.completed?'Đã đánh dấu hoàn thành':'Chưa hoàn thành')+(actual.length?' · Kết quả: '+esc(actual.join(' · ')):' · Chưa nhập kết quả thực tế')+'</p></div>';
+    '<p>'+ (item.completed?'Đã đánh dấu hoàn thành':'Chưa hoàn thành')+(actual.length?' · Kết quả: '+esc(actual.join(' · ')):' · Chưa nhập kết quả thực tế')+'</p>'+(item.note?'<p>Ghi chú: '+esc(item.note)+'</p>':'')+'</div>';
   }).join('');
   const dayName=record.day==='R'?'Phục hồi':'Ngày '+record.day;
   return '<article class="history-card"><div class="history-card-head"><strong>'+dayName+' · Tháng '+record.month+'</strong>'+status+'</div><div class="history-meta">'+esc(datePretty(record.date))+'</div>'+items+'</article>';
@@ -475,9 +559,14 @@ function renderProgress(){
  if(options.some(item=>item.id===previous))select.value=previous;
  const selected=select.value;
  const records=Object.values(state.workoutHistory||{}).flatMap(session=>(session.exercises||[]).filter(item=>item.id===selected).map(item=>({date:session.date,month:session.month,completed:item.completed,setsDone:item.setsDone,totalReps:item.totalReps,durationSeconds:item.durationSeconds}))).sort((a,b)=>a.date.localeCompare(b.date));
- const repRecords=records.filter(item=>item.totalReps>0);
- const metric=repRecords.length?'totalReps':'durationSeconds';
- const unit=metric==='totalReps'?'lần':'giây';
+ const metrics=[
+  {key:'totalReps',unit:'lần'},
+  {key:'durationSeconds',unit:'giây'},
+  {key:'setsDone',unit:'hiệp'}
+ ];
+ const selectedMetric=metrics.find(metric=>records.some(item=>Number(item[metric.key])>0));
+ const metric=selectedMetric?.key||'totalReps';
+ const unit=selectedMetric?.unit||'lần';
  const values=records.filter(item=>Number(item[metric])>0);
  if(!values.length){
   summary.innerHTML='<p class="chart-footnote">Chưa có dữ liệu tiến bộ cho bài tập này. Sau buổi tập, nhập tổng số lần hoặc thời gian thực tế ở phần Buổi tập.</p>';
@@ -524,16 +613,16 @@ document.getElementById('dayOptions').addEventListener('click',e=>{const b=e.tar
 document.getElementById('unassigned').addEventListener('click',e=>{const b=e.target.closest('[data-quick-day]');if(b)assign(b.dataset.quickDay);});
 document.getElementById('monthSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(!b)return;state.month=Number(b.dataset.month);save();render();});
 document.getElementById('cMode').addEventListener('change',e=>{state.cModes[state.date]=e.target.value;save();render();});
-document.getElementById('exerciseList').addEventListener('change',e=>{const level=e.target.closest('[data-level]');if(level){const key=settingsKey(level.dataset.level);const previous=state.exerciseSettings[key]||{};state.exerciseSettings[key]={...previous,level:level.value,target:level.value==='standard'?'':(previous.target||'')};save();render();return;}const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;upsertWorkoutHistory();save();render();});
-document.getElementById('recoveryList').addEventListener('change',e=>{const level=e.target.closest('[data-level]');if(level){const key=settingsKey(level.dataset.level);state.exerciseSettings[key]={...(state.exerciseSettings[key]||{}),level:level.value};save();return;}const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;upsertWorkoutHistory();save();render();});
+document.getElementById('exerciseList').addEventListener('change',e=>{const level=e.target.closest('[data-level]');if(level){setExerciseLevel(level.dataset.level,level.value);return;}const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;upsertWorkoutHistory();save();render();});
+document.getElementById('recoveryList').addEventListener('change',e=>{const level=e.target.closest('[data-level]');if(level){setExerciseLevel(level.dataset.level,level.value);return;}const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;upsertWorkoutHistory();save();render();});
 document.getElementById('exerciseList').addEventListener('click',e=>{const t=e.target.closest('[data-video-toggle]');if(t){const id=t.dataset.videoToggle;const box=document.querySelector(`[data-videos="${id}"]`);box.classList.toggle('open');return;}const b=e.target.closest('[data-video]');if(b){const ex=SESSIONS[state.assignments[state.date]].exercises.find(x=>x.id===b.dataset.ex);const url=ex.videos[Number(b.dataset.index)];const id=getYouTubeId(url);if(id){activeVideo={exId:ex.id,index:Number(b.dataset.index)};render();const target=document.querySelector(`[data-videos="${ex.id}"]`);target?.classList.add('open');}else{window.open(url,'_blank','noopener,noreferrer');}}});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 
 function handleExerciseInput(event){
  const note=event.target.closest('[data-note]');
- if(note){state.exerciseNotes[note.dataset.note]=note.value;save();return;}
+ if(note){state.exerciseNotes[note.dataset.note]=note.value;upsertWorkoutHistory();save();renderHistory();return;}
  const target=event.target.closest('[data-target]');
- if(target){const key=settingsKey(target.dataset.target);state.exerciseSettings[key]={...(state.exerciseSettings[key]||{level:'standard'}),target:target.value};save();return;}
+ if(target){setExerciseTarget(target.dataset.target,target.value);return;}
  const performance=event.target.closest('[data-perf]');
  if(performance){
   const key=completionKey(performance.dataset.exercise);
@@ -544,6 +633,43 @@ function handleExerciseInput(event){
 }
 document.getElementById('exerciseList').addEventListener('input',handleExerciseInput);
 document.getElementById('recoveryList').addEventListener('input',handleExerciseInput);
+
+let activeNoteEditorId=null;
+function openNoteEditor(exId){
+ activeNoteEditorId=exId;
+ const option=allExerciseOptions().find(item=>item.id===exId);
+ document.getElementById('noteEditorTitle').textContent='Ghi chú · '+(option?option.name:'Bài tập');
+ document.getElementById('noteEditorInput').value=state.exerciseNotes[exId]||'';
+ const modal=document.getElementById('noteEditorModal');
+ modal.classList.remove('hidden');
+ document.body.classList.add('note-modal-open');
+}
+function closeNoteEditor(){
+ const modal=document.getElementById('noteEditorModal');
+ modal.classList.add('hidden');
+ document.body.classList.remove('note-modal-open');
+ activeNoteEditorId=null;
+}
+function handleNoteExpandClick(event){
+ const button=event.target.closest('[data-note-expand]');
+ if(button){event.preventDefault();openNoteEditor(button.dataset.noteExpand);}
+}
+document.getElementById('exerciseList').addEventListener('click',handleNoteExpandClick);
+document.getElementById('recoveryList').addEventListener('click',handleNoteExpandClick);
+document.getElementById('noteEditorInput').addEventListener('input',event=>{
+ if(!activeNoteEditorId)return;
+ state.exerciseNotes[activeNoteEditorId]=event.target.value;
+ document.querySelectorAll('[data-note]').forEach(field=>{if(field.dataset.note===activeNoteEditorId)field.value=event.target.value;});
+ upsertWorkoutHistory();save();renderHistory();
+});
+document.getElementById('noteEditorClose').addEventListener('click',closeNoteEditor);
+document.getElementById('noteEditorModal').addEventListener('click',event=>{
+ if(event.target.id==='noteEditorModal')closeNoteEditor();
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&activeNoteEditorId)closeNoteEditor();
+});
+
 document.getElementById('progressExercise').addEventListener('change',renderProgress);
 document.querySelectorAll('[data-track-view]').forEach(button=>button.addEventListener('click',()=>setTrackView(button.dataset.trackView)));
 
@@ -561,6 +687,7 @@ if('serviceWorker'in navigator && location.protocol.startsWith('http')){
   }catch(error){}
  });
 }
+rebuildHistoryFromStoredResults();
 render();
 restoreAutomaticBackupIfNeeded().then(restored=>{
  if(restored)render();
