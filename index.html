@@ -73,6 +73,7 @@
 .note-edit-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .note-edit-row label{display:block}
 .note-expand-btn{flex:none;border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:9px;padding:7px 10px;font-size:11px;font-weight:750}
+body.note-modal-open{overflow:hidden}
 .note-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(20,28,23,.54)}
 .note-modal.hidden{display:none}
 .note-modal-card{width:min(720px,100%);height:min(88dvh,760px);background:#fff;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px #0003}
@@ -637,24 +638,30 @@ document.getElementById('exerciseList').addEventListener('input',handleExerciseI
 document.getElementById('recoveryList').addEventListener('input',handleExerciseInput);
 
 let activeNoteEditorId=null;
-function openNoteEditor(exId){
+let lastNoteExpandTrigger=null;
+function openNoteEditor(exId,trigger){
  activeNoteEditorId=exId;
+ lastNoteExpandTrigger=trigger||null;
  const option=allExerciseOptions().find(item=>item.id===exId);
  document.getElementById('noteEditorTitle').textContent='Ghi chú · '+(option?option.name:'Bài tập');
- document.getElementById('noteEditorInput').value=state.exerciseNotes[exId]||'';
+ const editor=document.getElementById('noteEditorInput');
+ editor.value=state.exerciseNotes[exId]||'';
  const modal=document.getElementById('noteEditorModal');
  modal.classList.remove('hidden');
  document.body.classList.add('note-modal-open');
+ editor.focus();
 }
 function closeNoteEditor(){
  const modal=document.getElementById('noteEditorModal');
  modal.classList.add('hidden');
  document.body.classList.remove('note-modal-open');
  activeNoteEditorId=null;
+ if(lastNoteExpandTrigger&&lastNoteExpandTrigger.isConnected)lastNoteExpandTrigger.focus();
+ lastNoteExpandTrigger=null;
 }
 function handleNoteExpandClick(event){
  const button=event.target.closest('[data-note-expand]');
- if(button){event.preventDefault();openNoteEditor(button.dataset.noteExpand);}
+ if(button){event.preventDefault();openNoteEditor(button.dataset.noteExpand,button);}
 }
 document.getElementById('exerciseList').addEventListener('click',handleNoteExpandClick);
 document.getElementById('recoveryList').addEventListener('click',handleNoteExpandClick);
@@ -667,6 +674,13 @@ document.getElementById('noteEditorInput').addEventListener('input',event=>{
 document.getElementById('noteEditorClose').addEventListener('click',closeNoteEditor);
 document.getElementById('noteEditorModal').addEventListener('click',event=>{
  if(event.target.id==='noteEditorModal')closeNoteEditor();
+});
+document.getElementById('noteEditorModal').addEventListener('keydown',event=>{
+ if(event.key!=='Tab'||!activeNoteEditorId)return;
+ const editor=document.getElementById('noteEditorInput');
+ const close=document.getElementById('noteEditorClose');
+ if(event.shiftKey&&document.activeElement===editor){event.preventDefault();close.focus();}
+ else if(!event.shiftKey&&document.activeElement===close){event.preventDefault();editor.focus();}
 });
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&activeNoteEditorId)closeNoteEditor();
