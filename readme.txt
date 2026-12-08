@@ -10,6 +10,12 @@ Chức năng:
 - Dashboard tổng quan và thống kê buổi tập theo tuần/tháng.
 - Lịch tập Ngày A/B/C, phục hồi, lộ trình 4 tháng và video hướng dẫn.
 - Checklist tiến độ theo từng bài tập.
+- Ghi chú riêng cho từng bài tập, tự động lưu trên thiết bị.
+- Điều chỉnh mức độ Easy / Standard / Advanced theo từng bài và từng tháng.
+- Nhập mục tiêu tùy chỉnh cho từng bài; giáo án gốc luôn được giữ nguyên và hiển thị riêng.
+- Lịch sử tập luyện chi tiết theo ngày, buổi và tháng.
+- Ghi nhận số hiệp, tổng số lần hoặc thời gian thực tế.
+- Biểu đồ theo dõi tiến bộ từng bài tập dựa trên kết quả đã nhập.
 - Tự động lưu bằng LocalStorage.
 - Tự động sao lưu cục bộ bằng IndexedDB (giữ tối đa 5 bản gần nhất khi trình duyệt hỗ trợ), kèm bản dự phòng LocalStorage.
 - Xuất/nhập JSON thủ công để chuyển dữ liệu sang thiết bị khác.
@@ -21,7 +27,10 @@ Cài đặt:
 - Giữ nguyên các đường dẫn tương đối khi triển khai dưới đường dẫn repository trên GitHub Pages.
 
 Bảo toàn dữ liệu:
-- Lịch và tiến độ cũ tiếp tục sử dụng khóa LocalStorage trainingPlan_v1; bản nâng cấp không đổi khóa hay định dạng dữ liệu hiện có.
+- Lịch và checklist cũ tiếp tục sử dụng khóa LocalStorage trainingPlan_v1.
+- Dữ liệu mới được bổ sung vào cùng cấu trúc lưu trữ; dữ liệu cũ không cần nhập lại.
+- Giáo án gốc không bị ghi đè bởi mức độ hoặc mục tiêu tùy chỉnh.
+- Lịch sử chi tiết và biểu đồ chỉ bắt đầu có dữ liệu từ khi phiên bản này ghi nhận kết quả; ứng dụng không tự tạo dữ liệu quá khứ.
 - Sao lưu tự động chỉ nằm trên thiết bị/trình duyệt hiện tại, không đồng bộ đám mây.
 - Trước khi xóa dữ liệu trình duyệt hoặc đổi thiết bị, hãy xuất JSON để có bản sao riêng.
 - Video YouTube cần Internet; lịch tập, checklist và nội dung đã cache vẫn có thể sử dụng ngoại tuyến.
