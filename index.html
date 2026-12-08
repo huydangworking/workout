@@ -112,6 +112,11 @@ body.note-modal-open{overflow:hidden}
 .progress-track{height:11px;background:#edf0ec;border-radius:99px;overflow:hidden}
 .progress-fill{height:100%;background:var(--accent);border-radius:99px}
 .progress-value{font-size:11px;font-weight:750;white-space:nowrap}
+.progress-level-history{margin:12px 0 16px;padding:12px;background:#f7f8f6;border-radius:13px}
+.level-history-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.level-history-item strong{color:var(--accent);font-size:11px}
+.level-history-item span:last-child{max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress-metric{margin-top:15px}
 @media(max-width:520px){
  .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding-left:5px;padding-right:5px}
  .bottom-nav button{max-width:none;min-width:0;padding:7px 1px;font-size:9px}
@@ -561,29 +566,43 @@ function renderProgress(){
  select.innerHTML=options.map(item=>'<option value="'+esc(item.id)+'">'+esc(item.name)+' · '+esc(item.day)+'</option>').join('');
  if(options.some(item=>item.id===previous))select.value=previous;
  const selected=select.value;
- const records=Object.values(state.workoutHistory||{}).flatMap(session=>(session.exercises||[]).filter(item=>item.id===selected).map(item=>({date:session.date,month:session.month,completed:item.completed,setsDone:item.setsDone,totalReps:item.totalReps,durationSeconds:item.durationSeconds}))).sort((a,b)=>a.date.localeCompare(b.date));
+ const records=Object.values(state.workoutHistory||{}).flatMap(session=>(session.exercises||[]).filter(item=>item.id===selected).map(item=>({
+  date:session.date,month:session.month,completed:item.completed,
+  level:item.level||'standard',customTarget:item.customTarget||'',
+  setsDone:Number(item.setsDone)||0,totalReps:Number(item.totalReps)||0,
+  durationSeconds:Number(item.durationSeconds)||0
+ }))).sort((a,b)=>a.date.localeCompare(b.date));
+ const levelNames={easy:'Easy',standard:'Standard',advanced:'Advanced'};
+ const levelRecords=records.slice(-10);
+ const levelHtml=levelRecords.length?
+  '<section class="progress-level-history"><div class="chart-heading"><h3>Mức độ đã chọn</h3><span>'+levelRecords.length+' lần ghi nhận gần nhất</span></div>'+
+  levelRecords.map(item=>'<div class="level-history-item"><span>'+item.date.slice(8,10)+'/'+item.date.slice(5,7)+'</span><strong>'+levelNames[item.level]+'</strong>'+(item.customTarget?'<span>'+esc(item.customTarget)+'</span>':'')+'</div>').join('')+
+  '</section>':'';
+ summary.innerHTML=levelHtml;
  const metrics=[
-  {key:'totalReps',unit:'lần'},
-  {key:'durationSeconds',unit:'giây'},
-  {key:'setsDone',unit:'hiệp'}
+  {key:'totalReps',label:'Tổng số lần',unit:'lần'},
+  {key:'durationSeconds',label:'Thời gian',unit:'giây'},
+  {key:'setsDone',label:'Số hiệp',unit:'hiệp'}
  ];
- const selectedMetric=metrics.find(metric=>records.some(item=>Number(item[metric.key])>0));
- const metric=selectedMetric?.key||'totalReps';
- const unit=selectedMetric?.unit||'lần';
- const values=records.filter(item=>Number(item[metric])>0);
- if(!values.length){
-  summary.innerHTML='<p class="chart-footnote">Chưa có kết quả thực tế cho bài tập này. Việc đổi Easy / Standard / Advanced hoặc mục tiêu chỉ thay đổi mức tập, không tự tạo dữ liệu tiến bộ. Hãy nhập số hiệp, tổng số lần hoặc thời gian thực tế trong phần Buổi tập; biểu đồ sẽ cập nhật tự động.</p>';
+ const available=metrics.map(metric=>({...metric,values:records.filter(item=>Number(item[metric.key])>0)})).filter(metric=>metric.values.length);
+ if(!available.length){
+  summary.innerHTML+= '<p class="chart-footnote">Lịch sử mức độ ở phía trên vẫn được lưu khi bạn đổi Easy / Standard / Advanced. Để tạo biểu đồ thành tích, hãy nhập kết quả thực tế: tổng số lần, thời gian hoặc số hiệp trong phần Buổi tập.</p>';
   chart.innerHTML='';
   return;
  }
- const latest=values[values.length-1];
- const best=Math.max(...values.map(item=>Number(item[metric])));
- summary.innerHTML='<div class="progress-summary"><div class="progress-stat"><span>Số lần ghi nhận</span><strong>'+values.length+'</strong></div><div class="progress-stat"><span>Gần nhất</span><strong>'+latest[metric]+' '+unit+'</strong></div><div class="progress-stat"><span>Tốt nhất</span><strong>'+best+' '+unit+'</strong></div></div>';
- const max=Math.max(1,best);
- chart.innerHTML=values.slice(-12).map(item=>{
-  const width=Math.max(3,Math.round(Number(item[metric])/max*100));
-  const date=item.date.slice(8,10)+'/'+item.date.slice(5,7);
-  return '<div class="progress-row"><span class="progress-date">'+date+'</span><div class="progress-track"><div class="progress-fill" style="width:'+width+'%"></div></div><span class="progress-value">'+item[metric]+' '+unit+'</span></div>';
+ summary.innerHTML+=available.map(metric=>{
+  const latest=metric.values[metric.values.length-1];
+  const best=Math.max(...metric.values.map(item=>Number(item[metric.key])));
+  return '<div class="progress-summary"><div class="progress-stat"><span>'+metric.label+' · Số lần ghi nhận</span><strong>'+metric.values.length+'</strong></div><div class="progress-stat"><span>Gần nhất</span><strong>'+latest[metric.key]+' '+metric.unit+'</strong></div><div class="progress-stat"><span>Tốt nhất</span><strong>'+best+' '+metric.unit+'</strong></div></div>';
+ }).join('');
+ chart.innerHTML=available.map(metric=>{
+  const max=Math.max(1,...metric.values.map(item=>Number(item[metric.key])));
+  return '<section class="progress-metric"><div class="chart-heading"><h3>'+metric.label+'</h3><span>'+metric.unit+'</span></div>'+
+   metric.values.slice(-12).map(item=>{
+    const width=Math.max(3,Math.round(Number(item[metric.key])/max*100));
+    const date=item.date.slice(8,10)+'/'+item.date.slice(5,7);
+    return '<div class="progress-row"><span class="progress-date">'+date+'</span><div class="progress-track"><div class="progress-fill" style="width:'+width+'%"></div></div><span class="progress-value">'+item[metric.key]+' '+metric.unit+'</span></div>';
+   }).join('')+'</section>';
  }).join('');
 }
 function renderTracking(){renderHistory();renderProgress();}
