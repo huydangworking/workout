@@ -61,12 +61,58 @@
  .dashboard-today{align-items:flex-start;flex-direction:column}
  .dashboard-today .secondary-btn{width:100%}
 }
+
+.track-switch{display:flex;gap:5px;padding:4px;background:#ecefeb;border-radius:12px;margin:0 0 14px}
+.track-switch button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:10px;font-size:12px;font-weight:750}
+.track-switch button.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px #0000000d}
+.exercise-tools{margin:12px 0 0 38px;padding-top:11px;border-top:1px solid var(--line);display:grid;gap:9px}
+.exercise-tool-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+.exercise-tools label{display:grid;gap:4px;color:var(--muted);font-size:10px;font-weight:750;min-width:0}
+.exercise-tools input,.exercise-tools select,.exercise-tools textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:8px;font-size:12px}
+.exercise-tools textarea{min-height:54px;resize:vertical}
+.exercise-tools .performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.exercise-tools .tools-caption{font-size:10px;color:var(--muted);margin:0}
+.history-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.history-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.history-card-head strong{font-size:14px}
+.history-card-head span{font-size:10px;color:var(--muted);white-space:nowrap}
+.history-meta{font-size:11px;color:var(--muted);margin:5px 0 10px}
+.history-status{display:inline-flex;padding:4px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:750}
+.history-status.partial{background:#f8f3e9;color:#80643a}
+.history-exercise{padding:9px 0;border-top:1px solid var(--line)}
+.history-exercise strong{display:block;font-size:12px}
+.history-exercise p{font-size:11px;color:var(--muted);margin:3px 0 0;line-height:1.5}
+.progress-select-label{display:block;font-size:11px;color:var(--muted);font-weight:750;margin-bottom:6px}
+.progress-select{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;color:var(--ink);font-size:13px}
+.progress-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.progress-stat{background:#f7f8f6;border-radius:11px;padding:10px;min-width:0}
+.progress-stat span{display:block;font-size:10px;color:var(--muted)}
+.progress-stat strong{display:block;font-size:17px;margin-top:3px;overflow-wrap:anywhere}
+.progress-row{display:grid;grid-template-columns:65px minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0}
+.progress-date{font-size:10px;color:var(--muted)}
+.progress-track{height:11px;background:#edf0ec;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:99px}
+.progress-value{font-size:11px;font-weight:750;white-space:nowrap}
+@media(max-width:520px){
+ .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding-left:5px;padding-right:5px}
+ .bottom-nav button{max-width:none;min-width:0;padding:7px 1px;font-size:9px}
+ .bottom-nav span{font-size:14px}
+ .exercise-tools{margin-left:35px}
+ .exercise-tool-row{grid-template-columns:1fr}
+ .exercise-tools input,.exercise-tools select,.exercise-tools textarea{font-size:16px}
+ .exercise-tools .performance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .exercise-tools .performance-grid input{padding:8px 5px}
+ .progress-summary{gap:5px}
+ .progress-stat{padding:8px}
+ .progress-stat strong{font-size:15px}
+ .progress-row{grid-template-columns:52px minmax(0,1fr) auto;gap:6px}
+}
 </style>
 </head>
 <body>
 <div class="app">
 
-<nav class="nav" aria-label="Điều hướng"><button class="active" data-tab="dashboard">Tổng quan</button><button data-tab="workout">Buổi tập</button><button data-tab="roadmap">Lộ trình</button><button data-tab="guide">Thông tin</button></nav>
+<nav class="nav" aria-label="Điều hướng"><button class="active" data-tab="dashboard">Tổng quan</button><button data-tab="workout">Buổi tập</button><button data-tab="roadmap">Lộ trình</button><button data-tab="tracking">Theo dõi</button><button data-tab="guide">Thông tin</button></nav>
 <main>
 <section id="dashboard" class="panel active">
   <div class="dashboard-head">
@@ -127,9 +173,26 @@
     <div class="info-card"><h3>Lưu và sao lưu dữ liệu</h3><p>Ứng dụng tự động sao lưu cục bộ trên thiết bị này, giữ tối đa 5 bản gần nhất khi trình duyệt hỗ trợ. Bản sao lưu không tự đồng bộ sang điện thoại khác.</p><p>Khi đổi thiết bị hoặc trình duyệt, hãy Xuất dữ liệu rồi Nhập dữ liệu trên thiết bị mới.</p><div class="tools-row"><button class="secondary-btn" id="exportBtn" type="button">Xuất dữ liệu</button><button class="secondary-btn" id="importBtn" type="button">Nhập dữ liệu</button><input id="importFile" class="hidden" type="file" accept="application/json"></div><p id="backupStatus" aria-live="polite">Đang chuẩn bị sao lưu tự động...</p></div>
   </div>
 </section>
+<section id="tracking" class="panel">
+  <div class="section-label">THEO DÕI LUYỆN TẬP</div>
+  <div class="track-switch" role="tablist" aria-label="Chọn nội dung theo dõi">
+    <button class="active" type="button" data-track-view="history">Lịch sử</button>
+    <button type="button" data-track-view="progress">Tiến bộ</button>
+  </div>
+  <div id="historyView"><div id="historyList"></div></div>
+  <div id="progressView" class="hidden">
+    <article class="chart-card">
+      <label class="progress-select-label" for="progressExercise">Chọn bài tập</label>
+      <select id="progressExercise" class="progress-select"></select>
+      <div id="progressSummary"></div>
+      <div id="progressChart" class="progress-chart"></div>
+    </article>
+    <p class="chart-footnote">Biểu đồ được tạo từ kết quả thực tế bạn nhập trong từng buổi tập. Ứng dụng không tự suy đoán số lần hoặc thời gian.</p>
+  </div>
+</section>
 </main>
 </div>
-<nav class="bottom-nav" aria-label="Điều hướng nhanh"><button class="active" data-tab="dashboard"><span>⌂</span>Tổng quan</button><button data-tab="workout"><span>◷</span>Buổi tập</button><button data-tab="roadmap"><span>▤</span>Lộ trình</button><button data-tab="guide"><span>ⓘ</span>Thông tin</button></nav>
+<nav class="bottom-nav" aria-label="Điều hướng nhanh"><button class="active" data-tab="dashboard"><span>⌂</span>Tổng quan</button><button data-tab="workout"><span>◷</span>Buổi tập</button><button data-tab="roadmap"><span>▤</span>Lộ trình</button><button data-tab="tracking"><span>↗</span>Theo dõi</button><button data-tab="guide"><span>ⓘ</span>Thông tin</button></nav>
 <script>
 const SESSIONS = {"A":{"title":"Vai · tay sau · kỹ thuật đấm","duration":"25–30 phút","subtitle":"Tập trung vào vai, tay sau và nền tảng đòn đấm.","exercises":[{"id":"a1","name":"Kéo dây mở vai","english":"Band Pull-Apart","sets":["2–3 hiệp × 12–15 lần","3 hiệp × 15 lần","3 hiệp × 15 lần","4 hiệp × 15 lần"],"videos":["https://www.youtube.com/watch?v=osRimvxXlKQ"]},{"id":"a2","name":"Thế thủ, bộ pháp, Jab và đẩy gốc bàn tay","english":"Guard · Footwork · Jab · Palm strike","sets":["2–3 hiệp × 6–8 lần mỗi bên","3 hiệp × 8–10 lần mỗi bên","3 hiệp × 10 lần mỗi bên","3 hiệp × 10–12 lần mỗi bên"],"videos":["https://youtu.be/JrCgR4xwg0A?si=IhP7q-C286IWxa3A","https://youtu.be/IcR1Hb5u03c?si=eKTRQuyjDtEh9f9H","https://www.youtube.com/watch?v=UtGjqsTEQM0","https://youtu.be/xl7vT_Z3lSc?si=RqUKxbVWRcmNxjLP","https://youtu.be/cxrPLu0nIi4?si=80Ww0-sNW7vIUUrP","https://youtu.be/moZhvFrWsUg?si=_e2o-jC9zDsdR_A3","https://youtu.be/OzjMsqIcvhc?si=zEH5KUSciKSmIkfl","https://youtu.be/Vfh0wnXpqbA?si=3vB-2rntWvRUfEyS","https://youtu.be/GgbT56NFeKc?si=VCUjWSdaecfX8QtU","https://www.youtube.com/watch?v=LoEHxqX3k3c","https://www.youtube.com/watch?v=PUt1BImdwgw"]},{"id":"a3","name":"Glute Bridge + Pike Push-Up","english":"Cầu mông + hít đất chữ V","sets":["Glute Bridge: 2 × 12; Pike Push-Up: 2 × 5–7, chống tay lên mặt bàn chắc chắn","Glute Bridge: 2–3 × 12; Pike Push-Up: 3 × 6–8","Glute Bridge: 3 × 12; Pike Push-Up: 3 × 4–5, hạ thấp điểm tựa nếu đủ sức","Glute Bridge: 3 × 12; Pike Push-Up: 3 × 6–8 ở cấp độ phù hợp"],"videos":["https://www.youtube.com/watch?v=sh63qy5EV_8","https://www.youtube.com/watch?v=lIZ_C4VJnmc","https://www.youtube.com/watch?v=Uffy7G8LLXg"],"note":"Với Pike Push-Up, dùng bàn hoặc điểm tựa chắc chắn, không trơn trượt. Không hạ thấp điểm tựa nếu lưng bị võng, vai đau hoặc không kiểm soát được động tác."},{"id":"a4","name":"Hít đất hẹp tay","english":"Close-Grip Push-Up","sets":["2–3 × 6–8, chống tay lên mặt bàn chắc chắn","3 × 6–8, hạ thấp điểm tựa nếu đủ sức","3 × 4–6, biến thể khó hơn nhưng vẫn giữ đúng tư thế","3–4 × 6–8, tiến tới hít đất dưới sàn nếu thực hiện tốt"],"videos":["https://www.youtube.com/watch?v=G2mlaEfpEIM","https://www.youtube.com/watch?v=F1Lq9LnyvVc","https://www.menshealth.com/fitness/a71748001/close-grip-pushup-form/"],"note":"Chỉ hạ thấp điểm tựa khi vẫn giữ được tư thế đúng và không đau vai."},{"id":"a5","name":"Dead Bug","english":"Ổn định thân trung tâm","sets":["2 × 8–10 lần mỗi bên","2 × 10 lần mỗi bên","3 × 10 lần mỗi bên","3 × 10–12 lần mỗi bên"],"videos":["https://www.youtube.com/watch?v=4XLEnwUr1d8","https://www.youtube.com/watch?v=o4GKiEoYClI"],"note":"Giữ lưng dưới ổn định và thở đều."}],"notes":["Ở bài kỹ thuật, tập chậm, xoay hông và thu tay về che cằm sau mỗi đòn. Mục tiêu ban đầu là đúng kỹ thuật chứ không phải đấm mạnh.","Với các bài chống đẩy, dùng điểm tựa chắc chắn, không trơn trượt."]},"B":{"title":"Lưng trên · vai sau · chân · phòng thủ","duration":"25–30 phút","subtitle":"Tập lưng trên, vai sau, chân và kỹ thuật phòng thủ có kiểm soát.","exercises":[{"id":"b1","name":"Kéo dây cao ngang mặt","english":"Banded Face Pull","sets":["2–3 × 12–15","3 × 15","3 × 15","3–4 × 12–15"],"videos":["https://www.youtube.com/watch?v=d3SvguM80_s"]},{"id":"b2","name":"Gạt đỡ và né nghiêng + chỏ ngang","english":"Parry & Slip + Horizontal Elbow","sets":["2 × 6 lần mỗi bên, tập chậm","3 × 8 lần mỗi bên","3 × 8–10 lần mỗi bên","3 × 10 lần mỗi bên"],"videos":["https://expertboxing.com/how-to-slip-punches","https://youtu.be/sRIP2LF1NDU?si=k2e1le2rDA-6fEHK","https://youtu.be/WXWqWVj8AIA?si=3ah8vqZwQFmCf0Zj","https://expertboxing.com/how-to-parry-punches","https://www.youtube.com/watch?v=sDjBQYL7un4","https://www.youtube.com/watch?v=CDWaygDMGdE","https://youtu.be/3j4wd1LDMHI?si=eTMtzjrIajGxpShT","https://youtu.be/q-rPesQNUFU?si=a8c3vhDoXbPJp8KH","https://youtu.be/wT4QcHVGCG8?si=-MTq_Gd19G-wNYDe"],"note":"Mô phỏng trên không, có kiểm soát và không vung tay hết sức. Kỹ thuật thoát nắm cổ tay nên học thêm với huấn luyện viên hoặc người tập có kinh nghiệm."},{"id":"b3","name":"Kéo tạ mở khuỷu tay","english":"Rear Delt Row","sets":["2 × 10–12 mỗi tay","3 × 12 mỗi tay","3 × 12 mỗi tay","3–4 × 12–14 mỗi tay"],"videos":["https://www.youtube.com/watch?v=t-llLcNvsro"],"note":"Tạ 5 kg chỉ phù hợp khi bạn giữ được thân người ổn định. Có thể dùng tạ nhẹ hơn nếu cần."},{"id":"b4","name":"Dang tạ vai ngang + Goblet Squat + Reverse Lunge","english":"Vai · squat · chùng chân ngược","sets":["Dang vai: 2 × 10–12; Squat: 2 × 8; Lunge: 2 × 6 mỗi chân, ưu tiên không tạ","Dang vai: 3 × 12; Squat: 3 × 10; Lunge: 3 × 8 mỗi chân","Dang vai: 3 × 12; Squat: 3 × 10; Lunge: 3 × 8 mỗi chân","Dang vai: 3 × 12–15; Squat: 3 × 12; Lunge: 3 × 10 mỗi chân"],"videos":["https://www.youtube.com/watch?v=PzsMitRdI_8","https://www.youtube.com/shorts/lRYBbchqxtI","https://www.youtube.com/watch?v=gCESNsDsbqk","https://www.youtube.com/shorts/38xlLGfguz4"],"note":"Với dang tạ vai ngang, không nhún vai hoặc vung người. Với Squat và Reverse Lunge, ưu tiên thực hiện chắc chắn trước khi thêm tạ 5 kg."},{"id":"b5","name":"Đẩy dây chống xoay","english":"Pallof Press","sets":["2 × 8–10 mỗi bên","2 × 10 mỗi bên","3 × 10 mỗi bên","3 × 10–12 mỗi bên"],"videos":["https://www.youtube.com/watch?v=_2xWmYNnFS8"]}],"notes":["Bài phòng thủ tập mô phỏng trên không, có kiểm soát và không vung tay hết sức.","Không tăng tạ nếu chưa giữ được tư thế ổn định."]},"C":{"title":"Phản xạ · bộ pháp · bụng · boxing","duration":"20–25 phút","subtitle":"Buổi nhẹ hơn A và B, ưu tiên nhịp thở, sự phối hợp và kỹ thuật.","exercises":[{"id":"c1","name":"Giãn cột sống ngực dựa tường + Band Pull-Apart","english":"Wall Extension + Band Pull-Apart","sets":["Wall Extension: 2 × 8 nhịp thở; Pull-Apart: 2 × 12 lần","Wall Extension: 2 × 8 nhịp thở; Pull-Apart: 2 × 15 lần","Giữ mức tháng 2","Giữ mức tháng 2"],"videos":["https://www.youtube.com/watch?v=844kNQfr8OQ","https://www.youtube.com/watch?v=osRimvxXlKQ"]},{"id":"c2","name":"Shadowboxing + Đạp thẳng","english":"Front Push Kick","sets":["Tuần 1–2: 2 hiệp × 1 phút; tuần 3–4: 3 hiệp × 1 phút","3 hiệp × 90–120 giây","Shadowboxing: 3 × 2 phút; hoặc đấm bao nhẹ 2–3 × 1 phút","Shadowboxing: 3 × 2 phút; hoặc đấm bao 3 × 1–2 phút nếu hồi phục tốt"],"videos":["https://youtu.be/xLhmy9GMQgc?si=jr1nl8N8C06r7RMH","https://youtu.be/IfBTHnaxaYY?si=i_cVZ07Cl24pXTdk","https://youtu.be/lzUSKhHozt0?si=xSFN36ly3oFnJGET","https://youtu.be/_8OZgbOSyMI?si=_L8Vp2IHWRlwEWnE","https://youtu.be/zD2k3ua42x4?si=ovc47Mgy0R1ONhtv","https://youtu.be/1VpL5btw_HI?si=itpaOnVmFyNv-4ty","https://youtu.be/pTZrPoHFoa4?si=rY0VkNwBLrwVs2N7","https://youtu.be/MLb2SSIlXXU?si=3MAhZ2kTv4R1rbV9","https://youtu.be/J6_qOllRpyw?si=E8I9aOv2T6I62L93","https://youtu.be/JY9GLPZaG_A?si=5ALSW_mNYH85omVS","https://youtu.be/cT9lHROOjuA?si=qxGvgRpgAYjRksw1","https://youtu.be/6XJhlcNW5Vs?si=K1IVbe5UIe3KDWcf","https://youtu.be/uXU3PWBDOHk?si=sr-YmH-sstQGVxZq","https://youtu.be/pNKKNAM67RE?si=fCe8vCA7kJsTYirl","https://youtu.be/9rtL614HRzo?si=JIaykHh2jtmpgKGh","https://youtu.be/dHUutXudf8o?si=pOuLAKkOBhbVh2jB","https://youtu.be/UWhig-IbcV0?si=SEJ0sTGkjweHitgK","https://youtu.be/tVlNU0o3H4A?si=_hG37kiKtL0IYqBH","https://youtu.be/Q331B-FoRMc?si=TRcUDNHg9ubuRZvK","https://youtu.be/-giJV03jOVc?si=h-sUO2CWeFypnvZE","https://youtu.be/1A9rOjmKips?si=w82QQFTfyqGgy0b3","https://youtu.be/DiatnxuDMrQ?si=06FpdLVq2tfUcrX2","https://tonyblauer.substack.com/p/the-jackhammer-front-kick","https://www.youtube.com/watch?v=29kipLhNL_A","https://www.youtube.com/watch?v=WV_OH8cuJFw","https://www.youtube.com/watch?v=nZX6pF1SZZc"],"note":"Trong 2 tháng đầu không cần bao cát. Từ tháng 3, phần đấm bao thay thế shadowboxing của buổi đó, không cộng thêm một buổi nặng mới."},{"id":"c3","name":"Đẩy dây chống xoay","english":"Pallof Press","sets":["2 × 8–10 mỗi bên","3 × 10 mỗi bên","3 × 10 mỗi bên","3 × 12 mỗi bên"],"videos":["https://www.youtube.com/watch?v=_2xWmYNnFS8"]},{"id":"c4","name":"Leo núi chậm","english":"Slow Mountain Climber","sets":["Tuần 1–2: 2 × 6 mỗi bên; tuần 3–4: 2–3 × 6–8 mỗi bên","3 × 6–8 mỗi bên","3 × 8 mỗi bên","3 × 10 mỗi bên + Plank cao 20–30 giây nếu đủ sức"],"videos":["https://www.youtube.com/watch?v=cnyTQDSE884","https://www.youtube.com/watch?v=u6ZelKyUM6g"]},{"id":"c5","name":"Dead Bug","english":"Ổn định thân trung tâm","sets":["2 × 8 mỗi bên","2–3 × 10 mỗi bên","3 × 10 mỗi bên","3 × 10–12 mỗi bên"],"videos":["https://www.youtube.com/watch?v=4XLEnwUr1d8","https://www.youtube.com/watch?v=o4GKiEoYClI","https://www.youtube.com/watch?v=bxn9FBrt4-A&utm_source=chatgpt.com"],"note":"Giữ lưng dưới ổn định, di chuyển chậm và thở đều."}],"notes":["Ngày C nên nhẹ hơn Ngày A và B, đặc biệt trong tháng đầu.","Từ tháng 3, bắt đầu với một buổi đấm bao mỗi tuần; buổi còn lại tiếp tục shadowboxing."]}};
 const MONTHS = [
@@ -151,9 +214,9 @@ function isRecord(value){return !!value&&typeof value==='object'&&!Array.isArray
 function normalizeState(raw){
  if(!isRecord(raw))throw new Error('Invalid workout data');
  const month=Number(raw.month);
- return {...raw,date:/^\d{4}-\d{2}-\d{2}$/.test(raw.date||'')?raw.date:todayISO(),assignments:isRecord(raw.assignments)?raw.assignments:{},completed:isRecord(raw.completed)?raw.completed:{},month:month>=1&&month<=4?month:1,cModes:isRecord(raw.cModes)?raw.cModes:{}};
+ return {...raw,date:/^\d{4}-\d{2}-\d{2}$/.test(raw.date||'')?raw.date:todayISO(),assignments:isRecord(raw.assignments)?raw.assignments:{},completed:isRecord(raw.completed)?raw.completed:{},month:month>=1&&month<=4?month:1,cModes:isRecord(raw.cModes)?raw.cModes:{},exerciseNotes:isRecord(raw.exerciseNotes)?raw.exerciseNotes:{},exerciseSettings:isRecord(raw.exerciseSettings)?raw.exerciseSettings:{},exercisePerformance:isRecord(raw.exercisePerformance)?raw.exercisePerformance:{},workoutHistory:isRecord(raw.workoutHistory)?raw.workoutHistory:{}};
 }
-let state={date:todayISO(),assignments:{},completed:{},month:1,cModes:{}};
+let state={date:todayISO(),assignments:{},completed:{},month:1,cModes:{},exerciseNotes:{},exerciseSettings:{},exercisePerformance:{},workoutHistory:{}};
 let hasPrimaryState=false;
 try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved){state=normalizeState(saved);hasPrimaryState=true;}}catch(e){}
 let activeVideo=null;
@@ -236,6 +299,66 @@ function save(){
  scheduleAutomaticBackup();
 }
 
+
+function settingsKey(exId){return exId+'|'+state.month;}
+function exerciseSetting(exId){return state.exerciseSettings[settingsKey(exId)]||{level:'standard',target:''};}
+function exerciseEntries(day){
+ if(day==='R')return RECOVERY.map((item,index)=>({id:'r'+index,name:item.name,english:'Phục hồi',time:item.time}));
+ return SESSIONS[day]?SESSIONS[day].exercises:[];
+}
+function upsertWorkoutHistory(){
+ const day=state.assignments[state.date];
+ if(!day)return;
+ const entries=exerciseEntries(day);
+ if(!entries.length)return;
+ const exercises=entries.map(ex=>{
+  const key=completionKey(ex.id);
+  const setting=exerciseSetting(ex.id);
+  const performance=state.exercisePerformance[key]||{};
+  return {
+   id:ex.id,name:ex.name,english:ex.english||'',
+   originalTarget:day==='R'?ex.time:prescription(ex),
+   level:setting.level||'standard',customTarget:setting.target||'',
+   completed:state.completed[key]===true,
+   setsDone:Number(performance.setsDone)||0,
+   totalReps:Number(performance.totalReps)||0,
+   durationSeconds:Number(performance.durationSeconds)||0
+  };
+ });
+ const historyId=state.date+'|'+day+'|'+state.month;
+ state.workoutHistory[historyId]={
+  id:historyId,date:state.date,day:day,month:state.month,
+  updatedAt:Date.now(),completed:exercises.every(item=>item.completed),
+  exercises:exercises
+ };
+}
+function renderExerciseTools(ex){
+ const setting=exerciseSetting(ex.id);
+ const note=state.exerciseNotes[ex.id]||'';
+ const performance=state.exercisePerformance[completionKey(ex.id)]||{};
+ const level=setting.level||'standard';
+ const target=setting.target||'';
+ const targetHint=level==='standard'?'Để trống nếu theo đúng giáo án gốc.':'Nhập mục tiêu cụ thể bạn muốn áp dụng cho mức này.';
+ return '<div class="exercise-tools">'+
+  '<div class="exercise-tool-row">'+
+   '<label>Mức độ phù hợp<select data-level="'+esc(ex.id)+'">'+
+    '<option value="easy" '+(level==='easy'?'selected':'')+'>Easy · Dễ hơn</option>'+
+    '<option value="standard" '+(level==='standard'?'selected':'')+'>Standard · Giáo án gốc</option>'+
+    '<option value="advanced" '+(level==='advanced'?'selected':'')+'>Advanced · Thử thách hơn</option>'+
+   '</select></label>'+
+   '<label>Mục tiêu điều chỉnh<input type="text" data-target="'+esc(ex.id)+'" value="'+esc(target)+'" placeholder="VD: 2 hiệp × 6 lần"></label>'+
+  '</div>'+
+  '<p class="tools-caption">'+targetHint+' Giáo án gốc luôn được giữ nguyên ở phía trên.</p>'+
+  '<label>Ghi chú riêng<textarea data-note="'+esc(ex.id)+'" rows="2" placeholder="Ghi chú kỹ thuật hoặc lưu ý riêng cho bài tập...">'+esc(note)+'</textarea></label>'+
+  '<div class="performance-grid">'+
+   '<label>Hiệp hoàn thành<input type="number" min="0" max="99" step="1" inputmode="numeric" data-perf="setsDone" data-exercise="'+esc(ex.id)+'" value="'+(performance.setsDone??'')+'" placeholder="0"></label>'+
+   '<label>Tổng số lần<input type="number" min="0" max="9999" step="1" inputmode="numeric" data-perf="totalReps" data-exercise="'+esc(ex.id)+'" value="'+(performance.totalReps??'')+'" placeholder="0"></label>'+
+   '<label>Thời gian (giây)<input type="number" min="0" max="99999" step="1" inputmode="numeric" data-perf="durationSeconds" data-exercise="'+esc(ex.id)+'" value="'+(performance.durationSeconds??'')+'" placeholder="0"></label>'+
+  '</div>'+
+  '<p class="tools-caption">Nhập kết quả thực tế để lưu lịch sử và tạo biểu đồ tiến bộ. Chỉ điền số lần hoặc thời gian phù hợp với bài tập.</p>'+
+ '</div>';
+}
+
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function datePretty(iso){if(!iso)return '';const [y,m,d]=iso.split('-');return `Ngày ${Number(d)} · Tháng ${Number(m)} · ${y}`;}
 function countFor(day){if(day==='R')return RECOVERY.length;return (SESSIONS[day]?.exercises||[]).length;}
@@ -303,14 +426,90 @@ function renderDashboard(){
  }
 }
 
+
+function setTrackView(view){
+ document.getElementById('historyView').classList.toggle('hidden',view!=='history');
+ document.getElementById('progressView').classList.toggle('hidden',view!=='progress');
+ document.querySelectorAll('[data-track-view]').forEach(button=>button.classList.toggle('active',button.dataset.trackView===view));
+ if(view==='progress')renderProgress();
+}
+function renderHistory(){
+ const container=document.getElementById('historyList');
+ if(!container)return;
+ const records=Object.values(state.workoutHistory||{}).sort((a,b)=>b.date.localeCompare(a.date)||b.month-a.month||b.updatedAt-a.updatedAt);
+ if(!records.length){
+  container.innerHTML='<div class="empty-state"><div class="empty-icon">◷</div><h3>Chưa có lịch sử tập luyện</h3><p>Lịch sử sẽ được tạo khi bạn đánh dấu bài tập hoàn thành hoặc nhập kết quả thực tế.</p></div>';
+  return;
+ }
+ container.innerHTML=records.map(record=>{
+  const done=record.exercises.filter(item=>item.completed).length;
+  const status=record.completed?'<span class="history-status">Hoàn thành</span>':'<span class="history-status partial">Đang ghi nhận · '+done+'/'+record.exercises.length+'</span>';
+  const items=record.exercises.map(item=>{
+   const actual=[];
+   if(item.setsDone)actual.push(item.setsDone+' hiệp');
+   if(item.totalReps)actual.push(item.totalReps+' lần');
+   if(item.durationSeconds)actual.push(item.durationSeconds+' giây');
+   const level={easy:'Easy',standard:'Standard',advanced:'Advanced'}[item.level]||'Standard';
+   return '<div class="history-exercise"><strong>'+esc(item.name)+'</strong><p>Giáo án gốc: '+esc(item.originalTarget||'—')+'</p>'+
+    (item.customTarget?'<p>Mục tiêu điều chỉnh: '+esc(item.customTarget)+' · '+level+'</p>':'<p>Mức độ: '+level+'</p>')+
+    '<p>'+ (item.completed?'Đã đánh dấu hoàn thành':'Chưa hoàn thành')+(actual.length?' · Kết quả: '+esc(actual.join(' · ')):' · Chưa nhập kết quả thực tế')+'</p></div>';
+  }).join('');
+  const dayName=record.day==='R'?'Phục hồi':'Ngày '+record.day;
+  return '<article class="history-card"><div class="history-card-head"><strong>'+dayName+' · Tháng '+record.month+'</strong>'+status+'</div><div class="history-meta">'+esc(datePretty(record.date))+'</div>'+items+'</article>';
+ }).join('');
+}
+function allExerciseOptions(){
+ const options=[];
+ ['A','B','C'].forEach(day=>SESSIONS[day].exercises.forEach(ex=>options.push({id:ex.id,name:ex.name,day:'Ngày '+day})));
+ RECOVERY.forEach((ex,index)=>options.push({id:'r'+index,name:ex.name,day:'Phục hồi'}));
+ return options;
+}
+function renderProgress(){
+ const select=document.getElementById('progressExercise');
+ const summary=document.getElementById('progressSummary');
+ const chart=document.getElementById('progressChart');
+ if(!select||!summary||!chart)return;
+ const options=allExerciseOptions();
+ const previous=select.value;
+ select.innerHTML=options.map(item=>'<option value="'+esc(item.id)+'">'+esc(item.name)+' · '+esc(item.day)+'</option>').join('');
+ if(options.some(item=>item.id===previous))select.value=previous;
+ const selected=select.value;
+ const records=Object.values(state.workoutHistory||{}).flatMap(session=>(session.exercises||[]).filter(item=>item.id===selected).map(item=>({date:session.date,month:session.month,completed:item.completed,setsDone:item.setsDone,totalReps:item.totalReps,durationSeconds:item.durationSeconds}))).sort((a,b)=>a.date.localeCompare(b.date));
+ const repRecords=records.filter(item=>item.totalReps>0);
+ const metric=repRecords.length?'totalReps':'durationSeconds';
+ const unit=metric==='totalReps'?'lần':'giây';
+ const values=records.filter(item=>Number(item[metric])>0);
+ if(!values.length){
+  summary.innerHTML='<p class="chart-footnote">Chưa có dữ liệu tiến bộ cho bài tập này. Sau buổi tập, nhập tổng số lần hoặc thời gian thực tế ở phần Buổi tập.</p>';
+  chart.innerHTML='';
+  return;
+ }
+ const latest=values[values.length-1];
+ const best=Math.max(...values.map(item=>Number(item[metric])));
+ summary.innerHTML='<div class="progress-summary"><div class="progress-stat"><span>Số lần ghi nhận</span><strong>'+values.length+'</strong></div><div class="progress-stat"><span>Gần nhất</span><strong>'+latest[metric]+' '+unit+'</strong></div><div class="progress-stat"><span>Tốt nhất</span><strong>'+best+' '+unit+'</strong></div></div>';
+ const max=Math.max(1,best);
+ chart.innerHTML=values.slice(-12).map(item=>{
+  const width=Math.max(3,Math.round(Number(item[metric])/max*100));
+  const date=item.date.slice(8,10)+'/'+item.date.slice(5,7);
+  return '<div class="progress-row"><span class="progress-date">'+date+'</span><div class="progress-track"><div class="progress-fill" style="width:'+width+'%"></div></div><span class="progress-value">'+item[metric]+' '+unit+'</span></div>';
+ }).join('');
+}
+function renderTracking(){renderHistory();renderProgress();}
+
 function getYouTubeId(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.split('/').filter(Boolean)[0]||null;if(u.hostname.includes('youtube.com')){if(u.searchParams.get('v'))return u.searchParams.get('v');const p=u.pathname.split('/').filter(Boolean);if(['shorts','embed','live'].includes(p[0]))return p[1]||null;}}catch(e){}return null;}
 function videoButton(url,i,exId){const isYT=!!getYouTubeId(url);const active=activeVideo&&activeVideo.exId===exId&&activeVideo.index===i;return `<button class="video-link ${active?'active':''}" data-video="${esc(url)}" data-ex="${esc(exId)}" data-index="${i}" type="button">${isYT?'▶ Video':'↗ Tài liệu'} ${i+1}</button>`;}
 function renderVideos(ex){if(!ex.videos?.length)return '';const isOpen=activeVideo?.exId===ex.id;let player='';if(isOpen){const url=ex.videos[activeVideo.index];const id=getYouTubeId(url);if(id){const watchUrl=`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;if(location.protocol==='file:'||location.origin==='null'){player=`<div class="player-help"><strong>Video chưa thể phát nhúng ở chế độ mở file trực tiếp</strong><span>YouTube cần biết trang web đang nhúng video. Hãy mở ứng dụng từ địa chỉ HTTPS (sau khi đưa gói PWA lên hosting) để xem video ngay tại đây.</span><a href="${watchUrl}" target="_blank" rel="noopener noreferrer">Mở video trên YouTube ↗</a></div>`;}else{const embedUrl=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}&playsinline=1&rel=0`;player=`<div class="player open"><iframe src="${embedUrl}" title="Video hướng dẫn" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a class="open-video-link" href="${watchUrl}" target="_blank" rel="noopener noreferrer">Không phát được? Mở trên YouTube ↗</a>`;}}}
 return `<div class="exercise-actions"><label class="checkline"><input type="checkbox" data-check="${esc(ex.id)}" ${state.completed[completionKey(ex.id)]?'checked':''}><span>Hoàn thành</span></label><button class="video-toggle" data-video-toggle="${esc(ex.id)}" type="button"><span class="play">▶</span>${ex.videos.length} hướng dẫn</button></div><div class="video-list ${isOpen?'open':''}" data-videos="${esc(ex.id)}">${ex.videos.map((u,i)=>videoButton(u,i,ex.id)).join('')}</div>${player}`;}
 function prescription(ex){if(ex.id==='c2'&&state.assignments[state.date]==='C'){let v=ex.sets[state.month-1];if(state.month>=3){v=state.cModes[state.date]==='bag'?(state.month===3?'Đấm bao nhẹ: 2–3 × 1 phút':'Đấm bao: 3 × 1–2 phút nếu hồi phục tốt'):(state.month===3||state.month===4?'Shadowboxing: 3 × 2 phút':'');}return v;}return ex.sets[state.month-1];}
-function renderExercises(day){const list=document.getElementById('exerciseList');list.innerHTML=SESSIONS[day].exercises.map((ex,i)=>`<article class="exercise"><div class="exercise-head"><div class="number">${i+1}</div><div><h3>${esc(ex.name)}</h3><div class="english">${esc(ex.english)}</div></div></div><div class="prescription"><span class="prescription-label">Mức tập · Tháng ${state.month}</span>${esc(prescription(ex))}</div>${ex.note?`<p class="exercise-note">${esc(ex.note)}</p>`:''}${renderVideos(ex)}</article>`).join('');}
-function renderRecovery(){const list=document.getElementById('recoveryList');list.innerHTML=`<div class="section-label">THỨ TỰ PHỤC HỒI</div><div class="exercise-list">${RECOVERY.map((x,i)=>`<article class="exercise"><div class="exercise-head"><div class="number">${i+1}</div><div><h3>${esc(x.name)}</h3><div class="english">Hoạt động phục hồi chủ động</div></div></div><div class="prescription"><span class="prescription-label">Thời lượng</span>${esc(x.time)}</div><div class="exercise-actions"><label class="checkline"><input type="checkbox" data-check="r${i}" ${state.completed[completionKey('r'+i)]?'checked':''}><span>Hoàn thành</span></label></div></article>`).join('')}</div>`;}
-function render(){renderDashboard();document.getElementById('datePicker').value=state.date;document.getElementById('dateLabel').textContent=datePretty(state.date);const day=state.assignments[state.date];document.querySelectorAll('.day-option').forEach(b=>b.classList.toggle('active',b.dataset.day===day));document.getElementById('unassigned').classList.toggle('hidden',!!day);document.getElementById('assignedContent').classList.toggle('hidden',!day);if(!day)return;
+function renderExercises(day){
+ const list=document.getElementById('exerciseList');
+ list.innerHTML=SESSIONS[day].exercises.map((ex,i)=>'<article class="exercise"><div class="exercise-head"><div class="number">'+(i+1)+'</div><div><h3>'+esc(ex.name)+'</h3><div class="english">'+esc(ex.english)+'</div></div></div><div class="prescription"><span class="prescription-label">Giáo án gốc · Tháng '+state.month+'</span>'+esc(prescription(ex))+'</div>'+(ex.note?'<p class="exercise-note">'+esc(ex.note)+'</p>':'')+renderVideos(ex)+renderExerciseTools(ex)+'</article>').join('');
+}
+function renderRecovery(){
+ const list=document.getElementById('recoveryList');
+ list.innerHTML='<div class="section-label">THỨ TỰ PHỤC HỒI</div><div class="exercise-list">'+RECOVERY.map((x,i)=>'<article class="exercise"><div class="exercise-head"><div class="number">'+(i+1)+'</div><div><h3>'+esc(x.name)+'</h3><div class="english">Hoạt động phục hồi chủ động</div></div></div><div class="prescription"><span class="prescription-label">Thời lượng gốc</span>'+esc(x.time)+'</div><div class="exercise-actions"><label class="checkline"><input type="checkbox" data-check="r'+i+'" '+(state.completed[completionKey('r'+i)]?'checked':'')+'><span>Hoàn thành</span></label></div>'+renderExerciseTools({id:'r'+i,name:x.name,english:'Phục hồi'})+'</article>').join('')+'</div>';
+}
+function render(){renderDashboard();renderTracking();document.getElementById('datePicker').value=state.date;document.getElementById('dateLabel').textContent=datePretty(state.date);const day=state.assignments[state.date];document.querySelectorAll('.day-option').forEach(b=>b.classList.toggle('active',b.dataset.day===day));document.getElementById('unassigned').classList.toggle('hidden',!!day);document.getElementById('assignedContent').classList.toggle('hidden',!day);if(!day)return;
  const total=countFor(day),done=doneCount(day),pct=Math.round(done/total*100);document.getElementById('progressText').textContent=`${done}/${total} ${day==='R'?'hoạt động':'bài'}`;document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressPct').textContent=pct+'%';
  document.querySelectorAll('#monthSwitch button').forEach(b=>b.classList.toggle('active',Number(b.dataset.month)===state.month));
  const cModeWrap=document.getElementById('cModeWrap');cModeWrap.classList.toggle('hidden',day!=='C'||state.month<3);const mode=state.cModes[state.date]||'shadow';document.getElementById('cMode').value=mode;
@@ -325,10 +524,29 @@ document.getElementById('dayOptions').addEventListener('click',e=>{const b=e.tar
 document.getElementById('unassigned').addEventListener('click',e=>{const b=e.target.closest('[data-quick-day]');if(b)assign(b.dataset.quickDay);});
 document.getElementById('monthSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(!b)return;state.month=Number(b.dataset.month);save();render();});
 document.getElementById('cMode').addEventListener('change',e=>{state.cModes[state.date]=e.target.value;save();render();});
-document.getElementById('exerciseList').addEventListener('change',e=>{const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;save();render();});
-document.getElementById('recoveryList').addEventListener('change',e=>{const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;save();render();});
+document.getElementById('exerciseList').addEventListener('change',e=>{const level=e.target.closest('[data-level]');if(level){const key=settingsKey(level.dataset.level);state.exerciseSettings[key]={...(state.exerciseSettings[key]||{}),level:level.value};save();return;}const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;upsertWorkoutHistory();save();render();});
+document.getElementById('recoveryList').addEventListener('change',e=>{const level=e.target.closest('[data-level]');if(level){const key=settingsKey(level.dataset.level);state.exerciseSettings[key]={...(state.exerciseSettings[key]||{}),level:level.value};save();return;}const el=e.target.closest('[data-check]');if(!el)return;state.completed[completionKey(el.dataset.check)]=el.checked;upsertWorkoutHistory();save();render();});
 document.getElementById('exerciseList').addEventListener('click',e=>{const t=e.target.closest('[data-video-toggle]');if(t){const id=t.dataset.videoToggle;const box=document.querySelector(`[data-videos="${id}"]`);box.classList.toggle('open');return;}const b=e.target.closest('[data-video]');if(b){const ex=SESSIONS[state.assignments[state.date]].exercises.find(x=>x.id===b.dataset.ex);const url=ex.videos[Number(b.dataset.index)];const id=getYouTubeId(url);if(id){activeVideo={exId:ex.id,index:Number(b.dataset.index)};render();const target=document.querySelector(`[data-videos="${ex.id}"]`);target?.classList.add('open');}else{window.open(url,'_blank','noopener,noreferrer');}}});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+
+function handleExerciseInput(event){
+ const note=event.target.closest('[data-note]');
+ if(note){state.exerciseNotes[note.dataset.note]=note.value;save();return;}
+ const target=event.target.closest('[data-target]');
+ if(target){const key=settingsKey(target.dataset.target);state.exerciseSettings[key]={...(state.exerciseSettings[key]||{level:'standard'}),target:target.value};save();return;}
+ const performance=event.target.closest('[data-perf]');
+ if(performance){
+  const key=completionKey(performance.dataset.exercise);
+  const value=performance.value===''?'':Math.max(0,Number(performance.value)||0);
+  state.exercisePerformance[key]={...(state.exercisePerformance[key]||{}),[performance.dataset.perf]:value};
+  upsertWorkoutHistory();save();renderTracking();
+ }
+}
+document.getElementById('exerciseList').addEventListener('input',handleExerciseInput);
+document.getElementById('recoveryList').addEventListener('input',handleExerciseInput);
+document.getElementById('progressExercise').addEventListener('change',renderProgress);
+document.querySelectorAll('[data-track-view]').forEach(button=>button.addEventListener('click',()=>setTrackView(button.dataset.trackView)));
+
 const roadmap=document.getElementById('roadmapCards');roadmap.innerHTML=MONTHS.map((m,i)=>`<article class="month-card"><div class="month-card-top"><h3>${m.name} · ${esc(m.title)}</h3><span class="phase">${esc(m.tag)}</span></div><p>${esc(m.desc)}</p></article>`).join('');
 document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sao-luu-ke-hoach-tap-luyen.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='Đã tạo tệp sao lưu.';});
 document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
