@@ -10,12 +10,12 @@ Chức năng:
 - Dashboard tổng quan và thống kê buổi tập theo tuần/tháng.
 - Lịch tập Ngày A/B/C, phục hồi, lộ trình 4 tháng và video hướng dẫn.
 - Checklist tiến độ theo từng bài tập.
-- Ghi chú riêng cho từng bài tập, tự động lưu trên thiết bị.
-- Điều chỉnh mức độ Easy / Standard / Advanced theo từng bài và từng tháng.
+- Ghi chú riêng cho từng bài tập, có trình soạn thảo mở rộng toàn màn hình trên điện thoại, tự động lưu trên thiết bị.
+- Điều chỉnh mức độ Easy / Standard / Advanced theo từng bài và từng tháng; mục tiêu tùy chỉnh được lưu riêng theo từng mức, không ghi đè mục tiêu của mức khác.
 - Nhập mục tiêu tùy chỉnh cho từng bài; giáo án gốc luôn được giữ nguyên và hiển thị riêng.
 - Lịch sử tập luyện chi tiết theo ngày, buổi và tháng.
 - Ghi nhận số hiệp, tổng số lần hoặc thời gian thực tế.
-- Biểu đồ theo dõi tiến bộ từng bài tập dựa trên kết quả đã nhập.
+- Biểu đồ theo dõi tiến bộ từng bài tập dựa trên số lần, thời gian hoặc số hiệp thực tế đã nhập; lịch sử được cập nhật khi thay đổi mức độ, mục tiêu, ghi chú, checklist hoặc kết quả.
 - Tự động lưu bằng LocalStorage.
 - Tự động sao lưu cục bộ bằng IndexedDB (giữ tối đa 5 bản gần nhất khi trình duyệt hỗ trợ), kèm bản dự phòng LocalStorage.
 - Xuất/nhập JSON thủ công để chuyển dữ liệu sang thiết bị khác.
