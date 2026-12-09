@@ -1,20 +1,36 @@
-KẾ HOẠCH TẬP LUYỆN & BOXING
+KẾ HOẠCH TẬP LUYỆN & BOXING — VERSION 3 PREVIEW
 
-Cách dùng nhanh:
-- Bản HTML độc lập ke_hoach_tap_luyen_boxing.html được cung cấp riêng; mở bằng trình duyệt để sử dụng ngay.
-- Trong gói ZIP này, index.html là bản PWA. Có thể mở index.html để xem thử hoặc đưa cả thư mục lên hosting HTTPS để cài như ứng dụng.
-- Trên điện thoại, gửi file HTML sang máy (Drive, AirDrop, cáp...) rồi mở bằng trình duyệt hỗ trợ.
-- Lịch ngày, buổi A/B/C, tháng tập và checklist được lưu trong bộ nhớ trình duyệt của thiết bị.
-- Video YouTube phát ngay trong trang khi bấm nút Video khi ứng dụng được mở từ địa chỉ HTTP/HTTPS. Nếu mở file HTML trực tiếp (file://), YouTube có thể báo Error 153 vì thiếu HTTP Referer; ứng dụng sẽ hiện hướng dẫn và nút mở video trên YouTube thay vì khung đen lỗi.
-- Để xem video nhúng trên điện thoại, hãy triển khai cả thư mục PWA lên hosting HTTPS (ví dụ GitHub Pages hoặc Netlify), sau đó mở bằng địa chỉ HTTPS.
+Cấu trúc:
+- index.html: ứng dụng HTML/CSS/JavaScript.
+- manifest.webmanifest: cấu hình cài đặt PWA.
+- sw.js: cache tài nguyên và hỗ trợ dùng ứng dụng khi ngoại tuyến.
+- icon.svg: biểu tượng ứng dụng.
 
-Cài lên màn hình chính như ứng dụng (PWA):
-- Giải nén thư mục này và đưa các file lên một dịch vụ hosting tĩnh có HTTPS (ví dụ GitHub Pages hoặc Netlify).
-- Mở đường dẫn HTTPS trên điện thoại. Chọn “Thêm vào màn hình chính” hoặc “Cài ứng dụng” nếu trình duyệt hiển thị.
-- Không cần cài máy chủ hay cơ sở dữ liệu.
+Chức năng:
+- Dashboard tổng quan và thống kê buổi tập theo tuần/tháng.
+- Lịch tập Ngày A/B/C, phục hồi, lộ trình 4 tháng và video hướng dẫn.
+- Checklist tiến độ theo từng bài tập.
+- Ghi chú riêng cho từng bài tập, có trình soạn thảo mở rộng toàn màn hình trên điện thoại, tự động lưu trên thiết bị.
+- Điều chỉnh mức độ Easy / Standard / Advanced theo từng bài và từng tháng; mục tiêu tùy chỉnh được lưu riêng theo từng mức, không ghi đè mục tiêu của mức khác.
+- Nhập mục tiêu tùy chỉnh cho từng bài; giáo án gốc luôn được giữ nguyên và hiển thị riêng.
+- Lịch sử tập luyện chi tiết theo ngày, buổi và tháng.
+- Ghi nhận số hiệp, tổng số lần hoặc thời gian thực tế.
+- Biểu đồ tiến bộ hiển thị riêng lịch sử mức độ Easy / Standard / Advanced và các kết quả thực tế (tổng số lần, thời gian, số hiệp); mỗi loại số đo có biểu đồ riêng. Lịch sử được cập nhật khi thay đổi mức độ, mục tiêu, ghi chú, checklist hoặc kết quả.
+- Tự động lưu bằng LocalStorage.
+- Tự động sao lưu cục bộ bằng IndexedDB (giữ tối đa 5 bản gần nhất khi trình duyệt hỗ trợ), kèm bản dự phòng LocalStorage.
+- Xuất/nhập JSON thủ công để chuyển dữ liệu sang thiết bị khác.
+- PWA dùng cache có phiên bản; ưu tiên tải bản mới khi có mạng và dùng bản đã cache khi ngoại tuyến.
 
-Sao lưu:
-- Vào tab Thông tin > Xuất dữ liệu để lưu lịch và tiến độ thành tệp JSON.
-- Trên thiết bị mới, dùng Nhập dữ liệu để khôi phục.
+Cài đặt:
+- Đưa toàn bộ thư mục lên hosting tĩnh hỗ trợ HTTPS, ví dụ GitHub Pages.
+- Mở URL HTTPS trên điện thoại, sau đó dùng chức năng Thêm vào màn hình chính/Cài ứng dụng của trình duyệt.
+- Giữ nguyên các đường dẫn tương đối khi triển khai dưới đường dẫn repository trên GitHub Pages.
 
-Lưu ý: nội dung bài tập, mức tập và liên kết video được trích từ file Word người dùng cung cấp.
+Bảo toàn dữ liệu:
+- Lịch và checklist cũ tiếp tục sử dụng khóa LocalStorage trainingPlan_v1.
+- Dữ liệu mới được bổ sung vào cùng cấu trúc lưu trữ; dữ liệu cũ không cần nhập lại.
+- Giáo án gốc không bị ghi đè bởi mức độ hoặc mục tiêu tùy chỉnh.
+- Lịch sử chi tiết và biểu đồ chỉ bắt đầu có dữ liệu từ khi phiên bản này ghi nhận kết quả; ứng dụng không tự tạo dữ liệu quá khứ.
+- Sao lưu tự động chỉ nằm trên thiết bị/trình duyệt hiện tại, không đồng bộ đám mây.
+- Trước khi xóa dữ liệu trình duyệt hoặc đổi thiết bị, hãy xuất JSON để có bản sao riêng.
+- Video YouTube cần Internet; lịch tập, checklist và nội dung đã cache vẫn có thể sử dụng ngoại tuyến.
