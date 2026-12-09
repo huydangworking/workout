@@ -23,130 +23,131 @@
 @font-face{font-family:"Be Vietnam Pro";font-style:normal;font-display:swap;font-weight:700;src:url(fonts/be-vietnam-pro-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light;--bg:#f4f6f3;--paper:#fff;--ink:#1d2420;--muted:#5f6b63;--line:#e2e8e2;--field:#cdd6ce;--accent:#3d6b54;--accent-soft:#e9f2ec;--warm:#fbf6ea;--warm-ink:#7a5d2e;--r:18px;--r-sm:12px;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55}
+body{margin:0;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
 h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.3;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 :focus-visible{outline:3px solid #9dbba8;outline-offset:2px}
-.app{width:min(100%,680px);margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.app{width:min(100%,680px);margin:0 auto;padding:16px 16px calc(104px + env(safe-area-inset-bottom))}
 .panel{display:none}.panel.active{display:block}.hidden{display:none!important}
-.page-title{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:8px 2px 16px}
-.section-title{font-size:18px;font-weight:700;margin:28px 2px 12px}
-.section-label{font-size:13px;font-weight:600;color:var(--muted);margin:24px 2px 10px}
+.page-title{font-size:29px;font-weight:700;letter-spacing:-.02em;margin:8px 2px 16px}
+.section-title{font-size:20px;font-weight:700;margin:28px 2px 12px}
+.section-label{font-size:15px;font-weight:600;color:var(--muted);margin:24px 2px 10px}
 .date-card,.session-hero,.exercise,.info-card,.month-card,.chart-card,.stat-card,.history-card,.empty-state{background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
 .info-card,.month-card,.chart-card,.stat-card,.history-card{padding:16px}
 .info-grid,.exercise-list,#roadmapCards,#historyList{display:grid;gap:12px}
-.info-card h3,.month-card h3{font-size:16px;font-weight:600;margin-bottom:8px}
-.info-card p{font-size:14px;color:var(--muted);margin-top:8px}.info-card ul{margin:0;padding-left:20px}
-.info-card li{font-size:14px;margin:8px 0;color:#3f4a43}.info-card b{color:var(--ink);font-weight:600}
+.info-card h3,.month-card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.info-card p{font-size:16px;color:var(--muted);margin-top:8px}.info-card ul{margin:0;padding-left:20px}
+.info-card li{font-size:16px;margin:8px 0;color:#3f4a43}.info-card b{color:var(--ink);font-weight:600}
 .warning{background:var(--warm);border-color:#eadfc4}.warning h3{color:var(--warm-ink)}.warning p{color:#6b5a3a}
 .tip-card{margin-top:16px}
-.month-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.month-card h3{font-size:17px;margin:0}
-.month-title{font-size:14px;font-weight:600;margin-top:8px}.month-card p{font-size:14px;color:var(--muted);margin-top:4px}
-.phase{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.month-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.month-card h3{font-size:19px;margin:0}
+.month-title{font-size:16px;font-weight:600;margin-top:8px}.month-card p{font-size:16px;color:var(--muted);margin-top:4px}
+.phase{flex:none;font-size:15px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
 .tools-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.secondary-btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font-weight:600;font-size:14px;color:var(--accent)}
-.footer{font-size:12px;color:var(--muted);text-align:center;padding:24px 8px 0}
+.secondary-btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font-weight:600;font-size:16px;color:var(--accent)}
+.footer{font-size:15px;color:var(--muted);text-align:center;padding:24px 8px 0}
 /* Tổng quan */
-.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 16px}
-.dashboard-title{font-size:26px;font-weight:700;letter-spacing:-.02em}.dashboard-date{color:var(--muted);margin-top:2px}
-.connection-status{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
-.dashboard-action{flex:none;min-height:44px;padding:0 16px;border-radius:var(--r-sm);background:var(--accent);color:#fff;font-weight:600;font-size:14px}
+.dashboard-head{display:flex;flex-direction:column;gap:14px;margin:8px 0 16px}
+.dashboard-title{font-size:29px;font-weight:700;letter-spacing:-.02em}.dashboard-date{color:var(--muted);margin-top:2px}
+.connection-status{display:inline-block;margin-top:8px;font-size:15px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.dashboard-action{width:100%;min-height:52px;padding:0 16px;border-radius:var(--r-sm);background:var(--accent);color:#fff;font-weight:600;font-size:16px}
 .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.stat-card{display:grid;gap:2px}.stat-label{font-size:13px;font-weight:500;color:var(--muted)}.stat-value{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em}.stat-note{font-size:13px;color:var(--muted)}
+.stat-card{display:grid;gap:2px}.stat-label{font-size:15px;font-weight:500;color:var(--muted)}.stat-value{font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.02em}.stat-note{font-size:15px;color:var(--muted)}
 .chart-card{margin-bottom:12px}
-.chart-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
-.chart-heading h2,.chart-heading h3{font-size:16px;font-weight:600}.chart-heading span{font-size:13px;color:var(--muted)}
-.chart-footnote{font-size:13px;color:var(--muted);margin-top:12px}
-.bar-chart{display:flex;gap:8px;align-items:stretch;height:132px}
+.chart-heading{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.chart-heading h2,.chart-heading h3{font-size:18px;font-weight:600}.chart-heading span{font-size:15px;color:var(--muted)}
+.chart-footnote{font-size:15px;color:var(--muted);margin-top:12px}
+.bar-chart{display:flex;gap:8px;align-items:stretch;height:148px}
 .bar-column{flex:1;min-width:0;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:6px}
 .bar-track{width:100%;max-width:30px;background:var(--accent-soft);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
 .bar-fill{width:100%;background:var(--accent);border-radius:8px}
-.bar-value{font-size:12px;font-weight:600}.bar-label{font-size:12px;color:var(--muted)}
+.bar-value{font-size:15px;font-weight:600}.bar-label{font-size:15px;color:var(--muted)}
 .dashboard-today{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.dashboard-today h2{font-size:16px;font-weight:600}.dashboard-today p{font-size:14px;color:var(--muted);margin-top:2px}
+.dashboard-today h2{font-size:18px;font-weight:600}.dashboard-today p{font-size:16px;color:var(--muted);margin-top:2px}
 /* Buổi tập: ngày và buổi */
 .date-row{display:flex;gap:10px;align-items:stretch}
 .date-card{position:relative;flex:1;min-width:0;padding:12px 16px}
-.date-title{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}.date-sub{display:block;font-size:13px;color:var(--muted)}
+.date-title{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}.date-sub{display:block;font-size:15px;color:var(--muted)}
 .date-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.today-btn{flex:none;padding:0 18px;border-radius:var(--r);background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px}
-.day-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.day-option{min-height:72px;padding:12px 4px 8px;border:1px solid var(--line);background:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center}
-.day-option strong{font-size:15px;font-weight:700}.day-option span{font-size:12px;line-height:1.3;color:var(--muted)}
+.today-btn{flex:none;padding:0 14px;border-radius:var(--r);background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:16px}
+.day-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day-option{min-height:68px;padding:12px 16px;border:1px solid var(--line);background:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;text-align:left}
+.day-option strong{font-size:17px;font-weight:700}.day-option span{font-size:15px;line-height:1.35;color:var(--muted)}
 .day-option.active{background:var(--accent-soft);border-color:var(--accent)}.day-option.active strong{color:var(--accent)}
 .empty-state{padding:28px 16px;text-align:center;border-style:dashed;color:var(--muted);margin-top:16px}
-.empty-state h3{font-size:17px;color:var(--ink);margin-bottom:4px}.empty-state p{font-size:14px}
+.empty-state h3{font-size:19px;color:var(--ink);margin-bottom:4px}.empty-state p{font-size:16px}
 /* Thẻ buổi tập */
 .session-hero{margin-top:16px;padding:20px}
 .hero-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.hero-tag{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:99px}
-.duration{font-size:13px;font-weight:600;color:var(--muted)}
-.session-hero h2{font-size:22px;font-weight:700;letter-spacing:-.02em}.session-hero p{margin-top:4px;font-size:14px;color:var(--muted)}
+.hero-tag{font-size:15px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:99px}
+.duration{font-size:15px;font-weight:600;color:var(--muted)}
+.session-hero h2{font-size:25px;font-weight:700;letter-spacing:-.02em}.session-hero p{margin-top:4px;font-size:16px;color:var(--muted)}
 .hero-bottom{margin-top:16px;display:flex;align-items:center;gap:14px}.progress-wrap{flex:1;min-width:0}
-.progress-caption{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.progress-caption{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-bottom:6px}
 .progress-track{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
 .progress-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
-.progress-number{font-size:18px;font-weight:700;color:var(--accent)}
-.warmup-note{margin:12px 2px 0;font-size:14px;color:var(--muted)}.warmup-note b{color:var(--ink);font-weight:600}
+.progress-number{font-size:20px;font-weight:700;color:var(--accent)}
+.warmup-note{margin:12px 2px 0;font-size:16px;color:var(--muted)}.warmup-note b{color:var(--ink);font-weight:600}
 .c-mode{margin-top:16px;padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.c-mode span{font-weight:600;font-size:14px}.c-mode small{display:block;font-size:13px;color:var(--muted)}.c-mode select{width:auto;min-width:160px}
+.c-mode span{font-weight:600;font-size:16px}.c-mode small{display:block;font-size:15px;color:var(--muted)}.c-mode select{width:auto;min-width:160px}
 .month-row{margin:20px 0 12px}.month-row .section-label{margin:0 2px 8px}
-.month-switch,.track-switch{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:#e6ebe6;border-radius:14px}
-.track-switch{grid-template-columns:1fr 1fr;margin-bottom:16px}
-.month-switch button,.track-switch button{min-height:44px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted)}
-.month-switch button.active,.track-switch button.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(20,35,25,.1)}
+.month-switch,.plan-switch{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:#e6ebe6;border-radius:14px}
+.plan-switch{grid-template-columns:repeat(3,1fr);margin-bottom:20px}.plan-switch button{font-size:16px}
+.sub-switch{display:flex;gap:8px;margin-bottom:16px}.sub-switch button{min-height:44px;padding:0 20px;border:1px solid var(--field);border-radius:99px;background:#fff;font-size:16px;font-weight:600;color:var(--muted)}.sub-switch button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.month-switch button,.plan-switch button{white-space:nowrap;padding:0 2px;min-height:48px;border-radius:10px;font-size:16px;font-weight:600;color:var(--muted)}
+.month-switch button.active,.plan-switch button.active{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(20,35,25,.1)}
 /* Bài tập */
 .exercise{padding:16px}
 .exercise-head{display:flex;gap:12px;align-items:flex-start}
-.number{flex:none;width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700}
-.exercise h3{font-size:16px;font-weight:600;letter-spacing:-.01em}.english{font-size:13px;color:var(--muted);margin-top:2px}
-.prescription{margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--accent-soft);font-size:15px;font-weight:500}
-.prescription-label{display:block;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:2px}
-.exercise-note{margin-top:10px;font-size:13px;color:var(--muted)}
-.exercise-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
-.checkline{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:14px;font-weight:600;cursor:pointer}
-.checkline input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
-.video-toggle{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font-size:14px;font-weight:600}
-.play{color:var(--accent);margin-right:6px;font-size:12px}
+.number{flex:none;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:16px;font-weight:700}
+.exercise h3{font-size:18px;font-weight:600;letter-spacing:-.01em}.english{font-size:15px;color:var(--muted);margin-top:2px}
+.prescription{margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--accent-soft);font-size:17px;font-weight:500}
+.prescription-label{display:block;font-size:15px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.exercise-note{margin-top:10px;font-size:15px;color:var(--muted)}
+.exercise-actions{display:grid;gap:10px;margin-top:14px}.video-toggle{text-align:left}
+.checkline{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:16px;font-weight:600;cursor:pointer}
+.checkline input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.video-toggle{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;font-size:16px;font-weight:600}
+.play{color:var(--accent);margin-right:6px;font-size:15px}
 .video-list{display:none;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}.video-list::-webkit-scrollbar{display:none}.video-list.open{display:flex}
-.video-link{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px;font-weight:600}
+.video-link{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:15px;font-weight:600}
 .video-link.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .player{display:none;margin-top:12px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}.player.open{display:block}.player iframe{display:block;width:100%;height:100%;border:0}
-.player-help{margin-top:12px;padding:14px;border-radius:var(--r-sm);background:var(--accent-soft);display:grid;gap:8px;font-size:14px}
-.player-help a,.open-video-link{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}.open-video-link{display:inline-block;margin-top:10px}
+.player-help{margin-top:12px;padding:14px;border-radius:var(--r-sm);background:var(--accent-soft);display:grid;gap:8px;font-size:16px}
+.player-help a,.open-video-link{color:var(--accent);font-size:16px;font-weight:600;text-decoration:none}.open-video-link{display:inline-block;margin-top:10px}
 /* Ghi chú và kết quả trong từng bài */
 .exercise-tools{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:20px}
-.tool-group{display:grid;gap:12px}.tool-title{font-size:14px;font-weight:600}
-.tool-group label,.progress-select-label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
-.tools-caption{font-size:13px;color:var(--muted)}
+.tool-group{display:grid;gap:12px}.tool-title{font-size:16px;font-weight:600}
+.tool-group label,.progress-select-label{display:grid;gap:6px;font-size:15px;font-weight:500;color:var(--muted)}
+.tools-caption{font-size:15px;color:var(--muted)}
 .exercise-tool-row{display:grid;gap:12px}
 .performance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.performance-grid label{align-content:end}
 .note-edit-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.note-expand-btn{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;font-weight:600;color:var(--accent)}
-input[type=text],input[type=number],select,textarea{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--field);border-radius:var(--r-sm);background:#fff;color:var(--ink);font-size:15px;font-weight:400}
+.note-expand-btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:600;color:var(--accent)}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--field);border-radius:var(--r-sm);background:#fff;color:var(--ink);font-size:17px;font-weight:400}
 textarea{padding:12px 14px;min-height:88px;line-height:1.5;resize:vertical}
 ::placeholder{color:#7f8a82;opacity:1}
 select{appearance:none;-webkit-appearance:none;padding-right:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235f6b63' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat right 16px center/16px}
 .progress-select{margin:6px 0 16px}
 /* Theo dõi */
-.history-card{margin-bottom:0}.history-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.history-card-head strong{font-size:16px;font-weight:600}
-.history-status{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}.history-status.partial{background:var(--warm);color:var(--warm-ink)}
-.history-meta{font-size:13px;color:var(--muted);margin-top:2px}
-.history-exercise{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.history-exercise strong{font-size:15px;font-weight:600}.history-exercise p{font-size:13px;color:var(--muted);margin-top:2px}
+.history-card{margin-bottom:0}.history-card-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.history-card-head strong{font-size:18px;font-weight:600}
+.history-status{flex:none;font-size:15px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}.history-status.partial{background:var(--warm);color:var(--warm-ink)}
+.history-meta{font-size:15px;color:var(--muted);margin-top:2px}
+.history-exercise{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.history-exercise strong{font-size:17px;font-weight:600}.history-exercise p{font-size:15px;color:var(--muted);margin-top:2px}
 .progress-level-history{padding:14px;border-radius:14px;background:var(--bg);margin-bottom:12px}.progress-level-history .chart-heading{margin-bottom:4px}
-.level-history-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.level-history-item span{color:var(--muted)}.level-history-item strong{font-weight:600;color:var(--accent)}
-.progress-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.progress-stat{background:var(--bg);border-radius:var(--r-sm);padding:10px 12px}.progress-stat span{display:block;font-size:12px;color:var(--muted)}.progress-stat strong{font-size:16px;font-weight:600}
-.progress-metric{margin-top:16px}.progress-row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:13px}.progress-date{color:var(--muted)}.progress-value{font-weight:600}
+.level-history-item{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:16px}.level-history-item span{color:var(--muted)}.level-history-item strong{font-weight:600;color:var(--accent)}
+.progress-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 14px}
+.progress-stat{background:var(--bg);border-radius:var(--r-sm);padding:10px 12px}.progress-stat span{display:block;font-size:15px;color:var(--muted)}.progress-stat strong{font-size:18px;font-weight:600}
+.progress-metric{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}.progress-metric:first-child{margin-top:0;padding-top:0;border:0}.progress-row{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:15px}.progress-date{color:var(--muted)}.progress-value{font-weight:600}
 /* Cửa sổ ghi chú */
 .note-modal{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(20,30,24,.45)}
 .note-modal-card{width:min(100%,680px);background:#fff;border-radius:20px;padding:16px;display:grid;gap:10px}
-.note-modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.note-modal-head strong{font-size:17px}
+.note-modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.note-modal-head strong{font-size:19px}
 .note-modal-head button{min-height:44px;padding:0 18px;border-radius:var(--r-sm);background:var(--accent);color:#fff;font-weight:600}
-.note-modal-hint{font-size:13px;color:var(--muted)}.note-modal-input{min-height:240px}
+.note-modal-hint{font-size:15px;color:var(--muted)}.note-modal-input{min-height:240px}
 /* Thanh điều hướng dưới */
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px max(8px,calc((100% - 680px)/2)) calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.bottom-nav button{min-height:56px;padding:6px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px max(8px,calc((100% - 680px)/2)) calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bottom-nav button{min-height:60px;padding:6px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;font-weight:600;color:var(--muted)}
 .bottom-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bottom-nav button.active{background:var(--accent-soft);color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -199,27 +200,19 @@ select{appearance:none;-webkit-appearance:none;padding-right:48px;background:#ff
   </div>
   <div class="footer">Tiến độ được lưu trên thiết bị và sao lưu tự động cục bộ.</div>
 </section>
-<section id="guide" class="panel">
-  <h2 class="page-title">Thông tin</h2>
-  <h3 class="section-title" style="margin-top:8px">Lộ trình 4 tháng</h3>
-  <div id="roadmapCards"></div>
-  <div class="info-grid" style="margin-top:12px"><div class="info-card"><h3>Nguyên tắc tăng độ khó</h3><ul><li>Không tăng độ khó chỉ vì đã sang tháng mới. Chỉ chuyển cấp độ khi thực hiện đúng động tác hiện tại.</li><li>Trong 2 tuần đầu, chỉ tập khoảng 2 hiệp mỗi bài sức mạnh, kể cả khi bảng ghi 3–4 hiệp. Từ tuần 3 mới tăng dần nếu cơ thể thích nghi tốt.</li><li>Nghỉ 45–90 giây tùy bài; không cần cố hoàn thành khi kỹ thuật đã hỏng.</li></ul></div><div class="info-card"><h3>Đấm bao cát</h3><ul><li>Hai tháng đầu: chưa cần bao cát; luyện thế thủ, Jab, Cross, bước tới/lùi, xoay trụ, gạt đỡ và né nghiêng.</li><li>Tháng 3: bắt đầu 2–3 hiệp × 1 phút, nghỉ 1 phút; chỉ một buổi đấm bao mỗi tuần.</li><li>Tháng 4: có thể tăng lên 2 buổi mỗi tuần nếu cơ thể thích nghi tốt. Không tăng số hiệp và lực đấm cùng lúc.</li><li>Đeo găng boxing và quấn băng tay; đấm nhẹ, giữ cổ tay thẳng, không khóa cứng khuỷu tay.</li></ul></div></div>
-  <h3 class="section-title">Hướng dẫn và lưu ý</h3>
-  <div class="info-grid">
-    <div class="info-card"><h3>Trước và trong buổi tập</h3><ul><li>Khởi động nhẹ 3–5 phút trước mỗi buổi.</li><li>Nghỉ 45–90 giây tùy bài tập.</li><li>Ưu tiên kỹ thuật chuẩn; dừng hoặc giảm độ khó khi động tác mất kiểm soát.</li><li>Hai tháng đầu không dùng dây kháng lực 15 kg để cưỡng lực đấm.</li></ul></div>
-    <div class="info-card"><h3>Học boxing sau buổi tập</h3><ul><li><b>Ngày A:</b> xem 5–8 phút bài học mới, sau đó tập kỹ thuật nhẹ 5 phút.</li><li><b>Ngày B:</b> ôn bài cũ và luyện bộ pháp hoặc phòng thủ khoảng 5–10 phút.</li><li><b>Ngày C:</b> thực hành shadowboxing chậm 10–15 phút, kết hợp kỹ thuật đã học.</li><li><b>Phục hồi:</b> có thể xem lại video, không cần thực hành cường độ cao.</li></ul><p>Mỗi lần học, chỉ cần nhớ một kỹ thuật mới, một lỗi cần tránh và một bài tập để lặp lại.</p></div>
-    <div class="info-card"><h3>Phục hồi chủ động</h3><ul><li>Đi bộ nhẹ: 10–20 phút.</li><li>Xoay và vận động nhẹ khớp vai, hông, cổ chân: 3–5 phút.</li><li>Giãn cơ nhẹ, thở đều: 3–5 phút.</li><li>Nếu mệt mỏi hoặc đau nhức kéo dài, giảm thời lượng vận động thay vì cố tập đủ.</li></ul></div>
-    <div class="info-card warning"><h3>Khi nào cần dừng tập?</h3><p>Nếu đau khớp, đau cổ tay khi đấm, chóng mặt hoặc khó thở bất thường, hãy dừng buổi tập. Đau nhói ở khớp không phải dấu hiệu cần cố vượt qua.</p></div>
-    <div class="info-card"><h3>Lưu và sao lưu dữ liệu</h3><p>Ứng dụng tự động sao lưu cục bộ trên thiết bị này, giữ tối đa 5 bản gần nhất khi trình duyệt hỗ trợ. Bản sao lưu không tự đồng bộ sang điện thoại khác.</p><p>Khi đổi thiết bị hoặc trình duyệt, hãy Xuất dữ liệu rồi Nhập dữ liệu trên thiết bị mới.</p><div class="tools-row"><button class="secondary-btn" id="exportBtn" type="button">Xuất dữ liệu</button><button class="secondary-btn" id="importBtn" type="button">Nhập dữ liệu</button><input id="importFile" class="hidden" type="file" accept="application/json"></div><p id="backupStatus" aria-live="polite">Đang chuẩn bị sao lưu tự động...</p></div>
+<section id="plan" class="panel">
+  <h2 class="page-title">Kế hoạch</h2>
+  <div class="plan-switch" role="tablist" aria-label="Nội dung kế hoạch">
+    <button class="active" type="button" data-plan-view="tracking">Theo dõi</button>
+    <button type="button" data-plan-view="roadmap">Lộ trình</button>
+    <button type="button" data-plan-view="guide">Hướng dẫn</button>
   </div>
-</section>
-<section id="tracking" class="panel">
-  <h2 class="page-title">Theo dõi luyện tập</h2>
-  <div class="track-switch" role="tablist" aria-label="Chọn nội dung theo dõi">
-    <button class="active" type="button" data-track-view="history">Lịch sử</button>
-    <button type="button" data-track-view="progress">Tiến bộ</button>
-  </div>
-  <div id="historyView"><div id="historyList"></div></div>
+  <div id="planTracking">
+    <div class="sub-switch" role="tablist" aria-label="Chọn nội dung theo dõi">
+      <button class="active" type="button" data-track-view="history">Lịch sử</button>
+      <button type="button" data-track-view="progress">Tiến bộ</button>
+    </div>
+    <div id="historyView"><div id="historyList"></div></div>
   <div id="progressView" class="hidden">
     <article class="chart-card">
       <label class="progress-select-label" for="progressExercise">Chọn bài tập</label>
@@ -228,6 +221,22 @@ select{appearance:none;-webkit-appearance:none;padding-right:48px;background:#ff
       <div id="progressChart" class="progress-chart"></div>
     </article>
     <p class="chart-footnote">Biểu đồ được tạo từ kết quả thực tế bạn nhập trong từng buổi tập. Ứng dụng không tự suy đoán số lần hoặc thời gian.</p>
+  </div>
+  </div>
+  <div id="planRoadmap" class="hidden">
+    <div id="roadmapCards"></div>
+    <h3 class="section-title">Nguyên tắc cần nhớ</h3>
+    <div class="info-grid"><div class="info-card"><h3>Nguyên tắc tăng độ khó</h3><ul><li>Không tăng độ khó chỉ vì đã sang tháng mới. Chỉ chuyển cấp độ khi thực hiện đúng động tác hiện tại.</li><li>Trong 2 tuần đầu, chỉ tập khoảng 2 hiệp mỗi bài sức mạnh, kể cả khi bảng ghi 3–4 hiệp. Từ tuần 3 mới tăng dần nếu cơ thể thích nghi tốt.</li><li>Nghỉ 45–90 giây tùy bài; không cần cố hoàn thành khi kỹ thuật đã hỏng.</li></ul></div><div class="info-card"><h3>Đấm bao cát</h3><ul><li>Hai tháng đầu: chưa cần bao cát; luyện thế thủ, Jab, Cross, bước tới/lùi, xoay trụ, gạt đỡ và né nghiêng.</li><li>Tháng 3: bắt đầu 2–3 hiệp × 1 phút, nghỉ 1 phút; chỉ một buổi đấm bao mỗi tuần.</li><li>Tháng 4: có thể tăng lên 2 buổi mỗi tuần nếu cơ thể thích nghi tốt. Không tăng số hiệp và lực đấm cùng lúc.</li><li>Đeo găng boxing và quấn băng tay; đấm nhẹ, giữ cổ tay thẳng, không khóa cứng khuỷu tay.</li></ul></div></div>
+  </div>
+  <div id="planGuide" class="hidden">
+    <div class="info-grid">
+    <div class="info-card warning"><h3>Khi nào cần dừng tập?</h3><p>Nếu đau khớp, đau cổ tay khi đấm, chóng mặt hoặc khó thở bất thường, hãy dừng buổi tập. Đau nhói ở khớp không phải dấu hiệu cần cố vượt qua.</p></div>
+    <div class="info-card"><h3>Trước và trong buổi tập</h3><ul><li>Khởi động nhẹ 3–5 phút trước mỗi buổi.</li><li>Ưu tiên kỹ thuật chuẩn; dừng hoặc giảm độ khó khi động tác mất kiểm soát.</li><li>Hai tháng đầu không dùng dây kháng lực 15 kg để cưỡng lực đấm.</li></ul></div>
+    <div class="info-card"><h3>Học boxing sau buổi tập</h3><ul><li><b>Ngày A:</b> xem 5–8 phút bài học mới, sau đó tập kỹ thuật nhẹ 5 phút.</li><li><b>Ngày B:</b> ôn bài cũ và luyện bộ pháp hoặc phòng thủ khoảng 5–10 phút.</li><li><b>Ngày C:</b> thực hành shadowboxing chậm 10–15 phút, kết hợp kỹ thuật đã học.</li><li><b>Phục hồi:</b> có thể xem lại video, không cần thực hành cường độ cao.</li></ul><p>Mỗi lần học, chỉ cần nhớ một kỹ thuật mới, một lỗi cần tránh và một bài tập để lặp lại.</p></div>
+    <div class="info-card"><h3>Phục hồi chủ động</h3><ul><li>Đi bộ nhẹ: 10–20 phút.</li><li>Xoay và vận động nhẹ khớp vai, hông, cổ chân: 3–5 phút.</li><li>Giãn cơ nhẹ, thở đều: 3–5 phút.</li><li>Nếu mệt mỏi hoặc đau nhức kéo dài, giảm thời lượng vận động thay vì cố tập đủ.</li></ul></div>
+    </div>
+    <h3 class="section-title">Dữ liệu của bạn</h3>
+    <div class="info-grid"><div class="info-card"><h3>Lưu và sao lưu dữ liệu</h3><p>Ứng dụng tự động sao lưu cục bộ trên thiết bị này, giữ tối đa 5 bản gần nhất khi trình duyệt hỗ trợ. Bản sao lưu không tự đồng bộ sang điện thoại khác.</p><p>Khi đổi thiết bị hoặc trình duyệt, hãy Xuất dữ liệu rồi Nhập dữ liệu trên thiết bị mới.</p><div class="tools-row"><button class="secondary-btn" id="exportBtn" type="button">Xuất dữ liệu</button><button class="secondary-btn" id="importBtn" type="button">Nhập dữ liệu</button><input id="importFile" class="hidden" type="file" accept="application/json"></div><p id="backupStatus" aria-live="polite">Đang chuẩn bị sao lưu tự động...</p></div></div>
   </div>
 </section>
 <div id="noteEditorModal" class="note-modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteEditorTitle">
@@ -239,7 +248,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:48px;background:#ff
 </div>
 </main>
 </div>
-<nav class="bottom-nav" aria-label="Điều hướng"><button class="active" data-tab="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Tổng quan</button><button data-tab="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Buổi tập</button><button data-tab="tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>Theo dõi</button><button data-tab="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Thông tin</button></nav>
+<nav class="bottom-nav" aria-label="Điều hướng"><button class="active" data-tab="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Tổng quan</button><button data-tab="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Buổi tập</button><button data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Kế hoạch</button></nav>
 <script>
 const SESSIONS = {"A":{"title":"Vai, tay sau, kỹ thuật đấm","duration":"25–30 phút","subtitle":"Tập trung vào vai, tay sau và nền tảng đòn đấm.","exercises":[{"id":"a1","name":"Kéo dây mở vai","english":"Band Pull-Apart","sets":["2–3 hiệp × 12–15 lần","3 hiệp × 15 lần","3 hiệp × 15 lần","4 hiệp × 15 lần"],"videos":["https://www.youtube.com/watch?v=osRimvxXlKQ"]},{"id":"a2","name":"Thế thủ, bộ pháp, Jab và đẩy gốc bàn tay","english":"Guard, Footwork, Jab, Palm strike","sets":["2–3 hiệp × 6–8 lần mỗi bên","3 hiệp × 8–10 lần mỗi bên","3 hiệp × 10 lần mỗi bên","3 hiệp × 10–12 lần mỗi bên"],"videos":["https://youtu.be/JrCgR4xwg0A?si=IhP7q-C286IWxa3A","https://youtu.be/IcR1Hb5u03c?si=eKTRQuyjDtEh9f9H","https://www.youtube.com/watch?v=UtGjqsTEQM0","https://youtu.be/xl7vT_Z3lSc?si=RqUKxbVWRcmNxjLP","https://youtu.be/cxrPLu0nIi4?si=80Ww0-sNW7vIUUrP","https://youtu.be/moZhvFrWsUg?si=_e2o-jC9zDsdR_A3","https://youtu.be/OzjMsqIcvhc?si=zEH5KUSciKSmIkfl","https://youtu.be/Vfh0wnXpqbA?si=3vB-2rntWvRUfEyS","https://youtu.be/GgbT56NFeKc?si=VCUjWSdaecfX8QtU","https://www.youtube.com/watch?v=LoEHxqX3k3c","https://www.youtube.com/watch?v=PUt1BImdwgw"]},{"id":"a3","name":"Glute Bridge + Pike Push-Up","english":"Cầu mông + hít đất chữ V","sets":["Glute Bridge: 2 × 12; Pike Push-Up: 2 × 5–7, chống tay lên mặt bàn chắc chắn","Glute Bridge: 2–3 × 12; Pike Push-Up: 3 × 6–8","Glute Bridge: 3 × 12; Pike Push-Up: 3 × 4–5, hạ thấp điểm tựa nếu đủ sức","Glute Bridge: 3 × 12; Pike Push-Up: 3 × 6–8 ở cấp độ phù hợp"],"videos":["https://www.youtube.com/watch?v=sh63qy5EV_8","https://www.youtube.com/watch?v=lIZ_C4VJnmc","https://www.youtube.com/watch?v=Uffy7G8LLXg"],"note":"Với Pike Push-Up, dùng bàn hoặc điểm tựa chắc chắn, không trơn trượt. Không hạ thấp điểm tựa nếu lưng bị võng, vai đau hoặc không kiểm soát được động tác."},{"id":"a4","name":"Hít đất hẹp tay","english":"Close-Grip Push-Up","sets":["2–3 × 6–8, chống tay lên mặt bàn chắc chắn","3 × 6–8, hạ thấp điểm tựa nếu đủ sức","3 × 4–6, biến thể khó hơn nhưng vẫn giữ đúng tư thế","3–4 × 6–8, tiến tới hít đất dưới sàn nếu thực hiện tốt"],"videos":["https://www.youtube.com/watch?v=G2mlaEfpEIM","https://www.youtube.com/watch?v=F1Lq9LnyvVc","https://www.menshealth.com/fitness/a71748001/close-grip-pushup-form/"],"note":"Chỉ hạ thấp điểm tựa khi vẫn giữ được tư thế đúng và không đau vai."},{"id":"a5","name":"Dead Bug","english":"Ổn định thân trung tâm","sets":["2 × 8–10 lần mỗi bên","2 × 10 lần mỗi bên","3 × 10 lần mỗi bên","3 × 10–12 lần mỗi bên"],"videos":["https://www.youtube.com/watch?v=4XLEnwUr1d8","https://www.youtube.com/watch?v=o4GKiEoYClI"],"note":"Giữ lưng dưới ổn định và thở đều."}],"notes":["Ở bài kỹ thuật, tập chậm, xoay hông và thu tay về che cằm sau mỗi đòn. Mục tiêu ban đầu là đúng kỹ thuật chứ không phải đấm mạnh.","Với các bài chống đẩy, dùng điểm tựa chắc chắn, không trơn trượt."]},"B":{"title":"Lưng trên, vai sau, chân, phòng thủ","duration":"25–30 phút","subtitle":"Tập lưng trên, vai sau, chân và kỹ thuật phòng thủ có kiểm soát.","exercises":[{"id":"b1","name":"Kéo dây cao ngang mặt","english":"Banded Face Pull","sets":["2–3 × 12–15","3 × 15","3 × 15","3–4 × 12–15"],"videos":["https://www.youtube.com/watch?v=d3SvguM80_s"]},{"id":"b2","name":"Gạt đỡ và né nghiêng + chỏ ngang","english":"Parry & Slip + Horizontal Elbow","sets":["2 × 6 lần mỗi bên, tập chậm","3 × 8 lần mỗi bên","3 × 8–10 lần mỗi bên","3 × 10 lần mỗi bên"],"videos":["https://expertboxing.com/how-to-slip-punches","https://youtu.be/sRIP2LF1NDU?si=k2e1le2rDA-6fEHK","https://youtu.be/WXWqWVj8AIA?si=3ah8vqZwQFmCf0Zj","https://expertboxing.com/how-to-parry-punches","https://www.youtube.com/watch?v=sDjBQYL7un4","https://www.youtube.com/watch?v=CDWaygDMGdE","https://youtu.be/3j4wd1LDMHI?si=eTMtzjrIajGxpShT","https://youtu.be/q-rPesQNUFU?si=a8c3vhDoXbPJp8KH","https://youtu.be/wT4QcHVGCG8?si=-MTq_Gd19G-wNYDe"],"note":"Mô phỏng trên không, có kiểm soát và không vung tay hết sức. Kỹ thuật thoát nắm cổ tay nên học thêm với huấn luyện viên hoặc người tập có kinh nghiệm."},{"id":"b3","name":"Kéo tạ mở khuỷu tay","english":"Rear Delt Row","sets":["2 × 10–12 mỗi tay","3 × 12 mỗi tay","3 × 12 mỗi tay","3–4 × 12–14 mỗi tay"],"videos":["https://www.youtube.com/watch?v=t-llLcNvsro"],"note":"Tạ 5 kg chỉ phù hợp khi bạn giữ được thân người ổn định. Có thể dùng tạ nhẹ hơn nếu cần."},{"id":"b4","name":"Dang tạ vai ngang + Goblet Squat + Reverse Lunge","english":"Vai, squat, chùng chân ngược","sets":["Dang vai: 2 × 10–12; Squat: 2 × 8; Lunge: 2 × 6 mỗi chân, ưu tiên không tạ","Dang vai: 3 × 12; Squat: 3 × 10; Lunge: 3 × 8 mỗi chân","Dang vai: 3 × 12; Squat: 3 × 10; Lunge: 3 × 8 mỗi chân","Dang vai: 3 × 12–15; Squat: 3 × 12; Lunge: 3 × 10 mỗi chân"],"videos":["https://www.youtube.com/watch?v=PzsMitRdI_8","https://www.youtube.com/shorts/lRYBbchqxtI","https://www.youtube.com/watch?v=gCESNsDsbqk","https://www.youtube.com/shorts/38xlLGfguz4"],"note":"Với dang tạ vai ngang, không nhún vai hoặc vung người. Với Squat và Reverse Lunge, ưu tiên thực hiện chắc chắn trước khi thêm tạ 5 kg."},{"id":"b5","name":"Đẩy dây chống xoay","english":"Pallof Press","sets":["2 × 8–10 mỗi bên","2 × 10 mỗi bên","3 × 10 mỗi bên","3 × 10–12 mỗi bên"],"videos":["https://www.youtube.com/watch?v=_2xWmYNnFS8"]}],"notes":["Bài phòng thủ tập mô phỏng trên không, có kiểm soát và không vung tay hết sức.","Không tăng tạ nếu chưa giữ được tư thế ổn định."]},"C":{"title":"Phản xạ, bộ pháp, bụng, boxing","duration":"20–25 phút","subtitle":"Buổi nhẹ hơn A và B, ưu tiên nhịp thở, sự phối hợp và kỹ thuật.","exercises":[{"id":"c1","name":"Giãn cột sống ngực dựa tường + Band Pull-Apart","english":"Wall Extension + Band Pull-Apart","sets":["Wall Extension: 2 × 8 nhịp thở; Pull-Apart: 2 × 12 lần","Wall Extension: 2 × 8 nhịp thở; Pull-Apart: 2 × 15 lần","Giữ mức tháng 2","Giữ mức tháng 2"],"videos":["https://www.youtube.com/watch?v=844kNQfr8OQ","https://www.youtube.com/watch?v=osRimvxXlKQ"]},{"id":"c2","name":"Shadowboxing + Đạp thẳng","english":"Front Push Kick","sets":["Tuần 1–2: 2 hiệp × 1 phút; tuần 3–4: 3 hiệp × 1 phút","3 hiệp × 90–120 giây","Shadowboxing: 3 × 2 phút; hoặc đấm bao nhẹ 2–3 × 1 phút","Shadowboxing: 3 × 2 phút; hoặc đấm bao 3 × 1–2 phút nếu hồi phục tốt"],"videos":["https://youtu.be/xLhmy9GMQgc?si=jr1nl8N8C06r7RMH","https://youtu.be/IfBTHnaxaYY?si=i_cVZ07Cl24pXTdk","https://youtu.be/lzUSKhHozt0?si=xSFN36ly3oFnJGET","https://youtu.be/_8OZgbOSyMI?si=_L8Vp2IHWRlwEWnE","https://youtu.be/zD2k3ua42x4?si=ovc47Mgy0R1ONhtv","https://youtu.be/1VpL5btw_HI?si=itpaOnVmFyNv-4ty","https://youtu.be/pTZrPoHFoa4?si=rY0VkNwBLrwVs2N7","https://youtu.be/MLb2SSIlXXU?si=3MAhZ2kTv4R1rbV9","https://youtu.be/J6_qOllRpyw?si=E8I9aOv2T6I62L93","https://youtu.be/JY9GLPZaG_A?si=5ALSW_mNYH85omVS","https://youtu.be/cT9lHROOjuA?si=qxGvgRpgAYjRksw1","https://youtu.be/6XJhlcNW5Vs?si=K1IVbe5UIe3KDWcf","https://youtu.be/uXU3PWBDOHk?si=sr-YmH-sstQGVxZq","https://youtu.be/pNKKNAM67RE?si=fCe8vCA7kJsTYirl","https://youtu.be/9rtL614HRzo?si=JIaykHh2jtmpgKGh","https://youtu.be/dHUutXudf8o?si=pOuLAKkOBhbVh2jB","https://youtu.be/UWhig-IbcV0?si=SEJ0sTGkjweHitgK","https://youtu.be/tVlNU0o3H4A?si=_hG37kiKtL0IYqBH","https://youtu.be/Q331B-FoRMc?si=TRcUDNHg9ubuRZvK","https://youtu.be/-giJV03jOVc?si=h-sUO2CWeFypnvZE","https://youtu.be/1A9rOjmKips?si=w82QQFTfyqGgy0b3","https://youtu.be/DiatnxuDMrQ?si=06FpdLVq2tfUcrX2","https://tonyblauer.substack.com/p/the-jackhammer-front-kick","https://www.youtube.com/watch?v=29kipLhNL_A","https://www.youtube.com/watch?v=WV_OH8cuJFw","https://www.youtube.com/watch?v=nZX6pF1SZZc"],"note":"Trong 2 tháng đầu không cần bao cát. Từ tháng 3, phần đấm bao thay thế shadowboxing của buổi đó, không cộng thêm một buổi nặng mới."},{"id":"c3","name":"Đẩy dây chống xoay","english":"Pallof Press","sets":["2 × 8–10 mỗi bên","3 × 10 mỗi bên","3 × 10 mỗi bên","3 × 12 mỗi bên"],"videos":["https://www.youtube.com/watch?v=_2xWmYNnFS8"]},{"id":"c4","name":"Leo núi chậm","english":"Slow Mountain Climber","sets":["Tuần 1–2: 2 × 6 mỗi bên; tuần 3–4: 2–3 × 6–8 mỗi bên","3 × 6–8 mỗi bên","3 × 8 mỗi bên","3 × 10 mỗi bên + Plank cao 20–30 giây nếu đủ sức"],"videos":["https://www.youtube.com/watch?v=cnyTQDSE884","https://www.youtube.com/watch?v=u6ZelKyUM6g"]},{"id":"c5","name":"Dead Bug","english":"Ổn định thân trung tâm","sets":["2 × 8 mỗi bên","2–3 × 10 mỗi bên","3 × 10 mỗi bên","3 × 10–12 mỗi bên"],"videos":["https://www.youtube.com/watch?v=4XLEnwUr1d8","https://www.youtube.com/watch?v=o4GKiEoYClI","https://www.youtube.com/watch?v=bxn9FBrt4-A&utm_source=chatgpt.com"],"note":"Giữ lưng dưới ổn định, di chuyển chậm và thở đều."}],"notes":["Ngày C nên nhẹ hơn Ngày A và B, đặc biệt trong tháng đầu.","Từ tháng 3, bắt đầu với một buổi đấm bao mỗi tuần; buổi còn lại tiếp tục shadowboxing."]}};
 const MONTHS = [
@@ -448,7 +457,7 @@ function renderExerciseTools(ex){
    '<label>Mức độ phù hợp<select data-level="'+id+'"><option value="easy"'+sel('easy')+'>Dễ hơn (Easy)</option><option value="standard"'+sel('standard')+'>Giáo án gốc (Standard)</option><option value="advanced"'+sel('advanced')+'>Thử thách hơn (Advanced)</option></select></label>'+
    '<label>Mục tiêu riêng<input type="text" data-target="'+id+'" value="'+esc(target)+'" placeholder="Ví dụ: 2 hiệp × 6 lần"></label></div>'+
    '<p class="tools-caption">Để trống mục tiêu nếu tập theo đúng giáo án gốc.</p></div>'+
-  '<div class="tool-group"><h4 class="tool-title">Kết quả thực tế</h4><div class="performance-grid">'+num('setsDone','Số hiệp',99)+num('totalReps','Tổng số lần',9999)+num('durationSeconds','Thời gian (s)',99999)+'</div>'+
+  '<div class="tool-group"><h4 class="tool-title">Kết quả thực tế</h4><div class="performance-grid">'+num('setsDone','Số hiệp',99)+num('totalReps','Số lần',9999)+num('durationSeconds','Giây',99999)+'</div>'+
    '<p class="tools-caption">Chỉ điền số liệu phù hợp với bài. Dữ liệu dùng cho lịch sử và biểu đồ tiến bộ.</p></div>'+
   '<div class="tool-group"><div class="note-edit-row"><h4 class="tool-title">Ghi chú riêng</h4><button class="note-expand-btn" type="button" data-note-expand="'+id+'">Mở rộng</button></div>'+
    '<textarea data-note="'+id+'" rows="2" placeholder="Lưu ý kỹ thuật hoặc cảm giác khi tập...">'+esc(note)+'</textarea></div>'+
@@ -594,14 +603,11 @@ function renderProgress(){
   chart.innerHTML='';
   return;
  }
- summary.innerHTML+=available.map(metric=>{
-  const latest=metric.values[metric.values.length-1];
-  const best=Math.max(...metric.values.map(item=>Number(item[metric.key])));
-  return '<div class="progress-summary"><div class="progress-stat"><span>Số lần ghi nhận</span><strong>'+metric.values.length+'</strong></div><div class="progress-stat"><span>Gần nhất</span><strong>'+latest[metric.key]+' '+metric.unit+'</strong></div><div class="progress-stat"><span>Tốt nhất</span><strong>'+best+' '+metric.unit+'</strong></div></div>';
- }).join('');
  chart.innerHTML=available.map(metric=>{
-  const max=Math.max(1,...metric.values.map(item=>Number(item[metric.key])));
-  return '<section class="progress-metric"><div class="chart-heading"><h3>'+metric.label+'</h3><span>'+metric.unit+'</span></div>'+
+  const vals=metric.values.map(item=>Number(item[metric.key])),max=Math.max(1,...vals),latest=vals[vals.length-1];
+  const stat=(l,v)=>'<div class="progress-stat"><span>'+l+'</span><strong>'+v+'</strong></div>';
+  return '<section class="progress-metric"><div class="chart-heading"><h3>'+metric.label+'</h3></div>'+
+   '<div class="progress-summary">'+stat('Số buổi',vals.length)+stat('Gần nhất',latest+' '+metric.unit)+stat('Tốt nhất',max+' '+metric.unit)+'</div>'+
    metric.values.slice(-12).map(item=>{
     const width=Math.max(3,Math.round(Number(item[metric.key])/max*100));
     const date=item.date.slice(8,10)+'/'+item.date.slice(5,7);
@@ -712,6 +718,8 @@ document.addEventListener('keydown',event=>{
 
 document.getElementById('progressExercise').addEventListener('change',renderProgress);
 document.querySelectorAll('[data-track-view]').forEach(button=>button.addEventListener('click',()=>setTrackView(button.dataset.trackView)));
+function setPlanView(v){[['tracking','planTracking'],['roadmap','planRoadmap'],['guide','planGuide']].forEach(([k,id])=>document.getElementById(id).classList.toggle('hidden',k!==v));document.querySelectorAll('[data-plan-view]').forEach(b=>b.classList.toggle('active',b.dataset.planView===v));}
+document.querySelectorAll('[data-plan-view]').forEach(b=>b.addEventListener('click',()=>setPlanView(b.dataset.planView)));
 
 const roadmap=document.getElementById('roadmapCards');roadmap.innerHTML=MONTHS.map((m,i)=>`<article class="month-card"><div class="month-card-top"><h3>${m.name}</h3><span class="phase">${esc(m.tag)}</span></div><p class="month-title">${esc(m.title)}</p><p>${esc(m.desc)}</p></article>`).join('');
 document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sao-luu-ke-hoach-tap-luyen.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='Đã tạo tệp sao lưu.';});
