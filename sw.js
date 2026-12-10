@@ -1,5 +1,5 @@
-const CACHE_NAME = 'workout-pwa-v12';
-const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './fonts/be-vietnam-pro-latin-400-normal.woff2', './fonts/be-vietnam-pro-latin-500-normal.woff2', './fonts/be-vietnam-pro-latin-600-normal.woff2', './fonts/be-vietnam-pro-latin-700-normal.woff2', './fonts/be-vietnam-pro-vietnamese-400-normal.woff2', './fonts/be-vietnam-pro-vietnamese-500-normal.woff2', './fonts/be-vietnam-pro-vietnamese-600-normal.woff2', './fonts/be-vietnam-pro-vietnamese-700-normal.woff2'];
+const CACHE_NAME = 'workout-pwa-v13';
+const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './favicon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './fonts/be-vietnam-pro-latin-400-normal.woff2', './fonts/be-vietnam-pro-latin-500-normal.woff2', './fonts/be-vietnam-pro-latin-600-normal.woff2', './fonts/be-vietnam-pro-latin-700-normal.woff2', './fonts/be-vietnam-pro-vietnamese-400-normal.woff2', './fonts/be-vietnam-pro-vietnamese-500-normal.woff2', './fonts/be-vietnam-pro-vietnamese-600-normal.woff2', './fonts/be-vietnam-pro-vietnamese-700-normal.woff2'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

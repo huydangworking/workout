@@ -5,6 +5,7 @@ Cấu trúc:
 - manifest.webmanifest: cấu hình cài đặt PWA.
 - sw.js: cache tài nguyên và hỗ trợ dùng ứng dụng khi ngoại tuyến.
 - icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png: biểu tượng ứng dụng.
+- brand/: bộ nhận diện thương hiệu (logo SVG nhiều biến thể, brand-guide.html và brand-guide.png). Biểu tượng PWA, favicon và og-image.png ở thư mục gốc.
 - fonts/: font Be Vietnam Pro (hỗ trợ đầy đủ tiếng Việt), dùng được khi ngoại tuyến.
 
 Bố cục: 3 tab Tổng quan, Buổi tập, Kế hoạch. Tab Kế hoạch gồm Theo dõi (lịch sử, tiến bộ), Lộ trình, Hướng dẫn (kèm sao lưu dữ liệu).

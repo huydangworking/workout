@@ -9,9 +9,15 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Lịch tập luyện thể lực và boxing cá nhân trong 4 tháng.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tập luyện: boxing và thể lực">
+<meta property="og:description" content="Lộ trình 4 mức độ, theo dõi tiến bộ từng ngày.">
+<meta property="og:image" content="https://huydangworking.github.io/workout/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Kế hoạch tập luyện</title>
+<title>Tập luyện</title>
 <style>
 @font-face{font-family:"Be Vietnam Pro";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 @font-face{font-family:"Be Vietnam Pro";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/be-vietnam-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -202,6 +208,11 @@ input[type=range].pct::-moz-range-thumb{width:22px;height:22px;border-radius:50%
 .confirm-actions{display:grid;gap:10px}.confirm-actions button{min-height:52px;font-size:16px}
 .confirm-cancel{border-radius:var(--r-sm);background:var(--accent);color:#fff;font-weight:700}
 
+/* ===== thương hiệu ===== */
+.brandbar{display:flex;align-items:center;gap:10px;margin:2px 2px 16px}.brandbar svg{width:36px;height:36px;flex:none}.brandbar span{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--deep,#1f3d30)}
+.dashboard-head{margin-top:0}
+.streak-best span{white-space:nowrap}.streak-best{flex:none}
+
 </style>
 </head>
 <body>
@@ -270,6 +281,7 @@ const RECOVERY = [
  {name:'Xoay và vận động nhẹ khớp vai, hông, cổ chân',time:'3–5 phút'},
  {name:'Giãn cơ nhẹ, thở đều',time:'3–5 phút'}
 ];
+const BRAND_ICON='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="36" height="36"><defs><linearGradient id="gapp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5E49"/><stop offset="1" stop-color="#1B3629"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#gapp)"/><g transform="translate(64 63) scale(1.0) translate(-64 -63)"><path d="M22 78V67a9 9 0 0 1 18 0V78z" fill="#F4F6F3"/><path d="M44 78V55a9 9 0 0 1 18 0V78z" fill="#F4F6F3"/><path d="M66 78V43a9 9 0 0 1 18 0V78z" fill="#F4F6F3"/><path d="M88 78V31a9 9 0 0 1 18 0V78z" fill="#F2B84B"/><rect x="18" y="84" width="92" height="20" rx="8" fill="#F4F6F3"/></g></svg>';
 const STORE='trainingPlan_v1',BACKUP_FALLBACK='trainingPlan_auto_backup_v1',BACKUP_DB='workout-local-backups';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,todayISO=()=>iso(new Date());
@@ -398,7 +410,7 @@ function renderDashboard(){
  const cd=chartData(chartView,t),vals=cd.cols.map(c=>colVal(c.dates)),all=cd.cols.flatMap(c=>c.dates),ps=periodStats(all,cd.since),cur=cd.cols.findIndex(c=>c.dates.includes(t));
  const chart=chartView==='year'?hbars(cd.cols,vals,cur):bars(vals,cd.cols.map(c=>c.l));
  const seg=[['week','Tuần'],['month','Tháng'],['year','Năm']].map(([k,n])=>`<button type="button" role="tab" data-chart="${k}" class="${k===chartView?'active':''}" aria-selected="${k===chartView}">${n}</button>`).join('');
- $('#dashBody').innerHTML=`<header class="dashboard-head"><h1 class="dashboard-title">Hôm nay</h1><p class="dashboard-date">${datePretty(t)}</p></header>
+ $('#dashBody').innerHTML=`<div class="brandbar">${BRAND_ICON}<span>Tập luyện</span></div><header class="dashboard-head"><h1 class="dashboard-title">Hôm nay</h1><p class="dashboard-date">${datePretty(t)}</p></header>
  <article class="card streak"><div class="streak-top"><div><div class="streak-num">${st.cur}<small>ngày</small></div><p class="streak-sub">${st.cur?'Chuỗi ngày tập liên tiếp':'Tập một chút hôm nay để bắt đầu chuỗi'}</p></div><div class="streak-best"><b>${st.best}</b><span>Kỷ lục</span></div></div><div class="week-dots">${dots}</div><p class="legend">Dấu tích: đã tập. Chữ N: ngày nghỉ.</p></article>
  <h2 class="section-title">Lộ trình</h2><div class="levels">${levels}</div>
  <h2 class="section-title">Kết quả</h2><article class="chart-card card"><div class="level-switch three" role="tablist" aria-label="Chọn khoảng thời gian">${seg}</div><div class="chart-heading" style="margin-top:16px"><h3>${cd.title}</h3><span>${cd.sub}</span></div>${chart}<div class="chart-foot">${mini('Ngày tập',ps.trained+'/'+all.length)}${mini('Kết quả TB',ps.avg)}${mini('Tiến độ Mức '+L,ps.delta)}</div></article>`;
